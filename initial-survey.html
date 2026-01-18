@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استبيان التشخيص المبدئي - منصة رعاية الموهوبين</title>
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/survey.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/buttons-3d.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand"><i class="fas fa-star"></i> منصة رعاية الموهوبين</a>
+        </div>
+    </nav>
+
+    <div class="survey-container">
+        <header class="survey-header">
+            <h1 class="survey-title">استبيان التشخيص المبدئي</h1>
+            <p class="survey-subtitle">
+                أهلاً بك في منصة رعاية الموهوبين.
+                <br>
+                يهدف هذا الاستبيان القصير (10 أسئلة) للتعرف عليك وعلى مهاراتك بشكل أفضل لنتمكن من تقديم الدعم المناسب
+                لك.
+            </p>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-text">نسبة الإنجاز: <span id="progressText">0%</span></div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <form id="initialSurveyForm" onsubmit="return false;">
+            <!-- السؤال 1: البيانات الشخصية -->
+            <div class="question-card active" data-step="1">
+                <span class="question-number">السؤال 1 / 10</span>
+                <h3 class="question-text">لنتعرف عليك أولاً</h3>
+                <div class="grid-gap-20">
+                    <div class="form-group">
+                        <label class="form-label">الاسم الكامل</label>
+                        <input type="text" class="form-control" name="fullName" required
+                            placeholder="اكتب اسمك الثلاثي">
+                        <div class="error-message"><i class="fas fa-exclamation-circle"></i> هذا الحقل مطلوب</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">البريد الإلكتروني</label>
+                        <input type="email" class="form-control" name="email" required placeholder="example@email.com">
+                        <div class="error-message"><i class="fas fa-exclamation-circle"></i> يرجى إدخال بريد صحيح</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">رقم الجوال</label>
+                        <input type="tel" class="form-control" name="phone" required placeholder="05xxxxxxxx">
+                        <div class="error-message"><i class="fas fa-exclamation-circle"></i> يرجى إدخال رقم صحيح</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- السؤال 2: المجال والمهارة -->
+            <div class="question-card" data-step="2">
+                <span class="question-number">السؤال 2 / 10</span>
+                <h3 class="question-text">ما هو مجال إبداعك؟</h3>
+                <p class="question-description">يمكنك اختيار المجال الرئيسي والمهارات المرتبطة به</p>
+
+                <div class="form-group mb-4">
+                    <label class="form-label">المجال الرئيسي</label>
+                    <select class="form-control" name="field" id="fieldSelect" required>
+                        <option value="">اختر المجال...</option>
+                        <option value="sports">الرياضة</option>
+                        <option value="programming">البرمجة</option>
+                        <option value="literature">الأدب</option>
+                        <option value="welding">اللحام</option>
+                        <option value="drawing">الرسم</option>
+                        <option value="engineering">الهندسة</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="skillsContainer" style="display: none;">
+                    <label class="form-label">المهارات المحددة (يمكن اختيار أكثر من واحدة)</label>
+                    <div class="options-grid" id="skillsOptions">
+                        <!-- سيتم تعبئتها ديناميكياً -->
+                    </div>
+                </div>
+
+                <div class="form-group mt-4">
+                    <label class="form-label">ما هو تخصصك الإبداعي الدقيق؟</label>
+                    <input type="text" class="form-control" name="creativeArea"
+                        placeholder="مثلاً: شعر نبطي، برمجة ويب، رسم زيتي...">
+                </div>
+            </div>
+
+            <!-- السؤال 3: المعلم المشرف -->
+            <div class="question-card" data-step="3">
+                <span class="question-number">السؤال 3 / 10</span>
+                <h3 class="question-text">من هو المعلم المشرف عليك؟</h3>
+
+                <div class="form-group">
+                    <label class="form-label">اسم المعلم المشرف</label>
+                    <select class="form-control" name="supervisor" id="supervisorSelect">
+                        <option value="">اختر المعلم...</option>
+                        <!-- سيتم تعبئتها من قاعدة البيانات -->
+                        <option value="other">معلم آخر / لا يوجد حالياً</option>
+                    </select>
+                </div>
+
+                <div class="form-group mt-3" id="otherSupervisorDiv" style="display: none;">
+                    <label class="form-label">اكتب اسم المعلم</label>
+                    <input type="text" class="form-control" name="otherSupervisor">
+                </div>
+            </div>
+
+            <!-- السؤال 4: مستوى الإتقان -->
+            <div class="question-card" data-step="4">
+                <span class="question-number">السؤال 4 / 10</span>
+                <h3 class="question-text">كيف تقيم مستواك الحالي؟</h3>
+
+                <div class="options-grid">
+                    <label class="option-card">
+                        <input type="radio" name="level" value="beginner" class="option-input" required>
+                        <div class="option-label">
+                            <i class="fas fa-seedling fa-2x mb-2 d-block"></i>
+                            مبتدئ
+                            <div class="text-sm fw-normal mt-1">لدي شغف وأرغب في التعلم</div>
+                        </div>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="level" value="intermediate" class="option-input">
+                        <div class="option-label">
+                            <i class="fas fa-layer-group fa-2x mb-2 d-block"></i>
+                            متوسط
+                            <div class="text-sm fw-normal mt-1">أمارس المهارة ولدي بعض الأعمال</div>
+                        </div>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="level" value="advanced" class="option-input">
+                        <div class="option-label">
+                            <i class="fas fa-star fa-2x mb-2 d-block"></i>
+                            متقدم
+                            <div class="text-sm fw-normal mt-1">متمكن ولدي مشاركات وإنجازات</div>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="form-group mt-4">
+                    <label class="form-label">عدد سنوات الممارسة</label>
+                    <input type="number" class="form-control" name="experienceYears" min="0" max="50">
+                </div>
+            </div>
+
+            <!-- السؤال 5: الأهداف والتوقعات -->
+            <div class="question-card" data-step="5">
+                <span class="question-number">السؤال 5 / 10</span>
+                <h3 class="question-text">ماذا تتوقع بعد انضمامك للمنصة؟</h3>
+
+                <div class="form-group">
+                    <label class="form-label">اختر أهم هدف لديك</label>
+                    <div class="options-grid">
+                        <label class="option-card">
+                            <input type="radio" name="goal" value="skills" class="option-input" required>
+                            <span class="option-label">تطوير مهاراتي التقنية</span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="goal" value="cert" class="option-input">
+                            <span class="option-label">الحصول على شهادات معتمدة</span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="goal" value="competition" class="option-input">
+                            <span class="option-label">المشاركة في المسابقات</span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="goal" value="network" class="option-input">
+                            <span class="option-label">التعرف على موهوبين آخرين</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group mt-4">
+                    <label class="form-label">صف هدفك الشخصي في جملة واحدة</label>
+                    <input type="text" class="form-control" name="personalGoal">
+                </div>
+            </div>
+
+            <!-- السؤال 6: الوقت المتاح -->
+            <div class="question-card" data-step="6">
+                <span class="question-number">السؤال 6 / 10</span>
+                <h3 class="question-text">كم من الوقت يمكنك تخصيصه للتدريب؟</h3>
+
+                <div class="rating-scale">
+                    <label class="rating-option">
+                        <input type="radio" name="hours" value="1-2" class="option-input" required>
+                        <div class="rating-label">1-2 ساعة/أسبوعياً</div>
+                    </label>
+                    <label class="rating-option">
+                        <input type="radio" name="hours" value="3-5" class="option-input">
+                        <div class="rating-label">3-5 ساعات/أسبوعياً</div>
+                    </label>
+                    <label class="rating-option">
+                        <input type="radio" name="hours" value="5+" class="option-input">
+                        <div class="rating-label">أكثر من 5 ساعات</div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- السؤال 7: التقييم الذاتي -->
+            <div class="question-card" data-step="7">
+                <span class="question-number">السؤال 7 / 10</span>
+                <h3 class="question-text">تقييمك الذاتي لمهاراتك الحالية (من 1 إلى 10)</h3>
+
+                <div class="rating-scale mt-3">
+                    <label class="rating-option"><input type="radio" name="selfRate" value="1" class="option-input">
+                        <div class="rating-label">1</div>
+                    </label>
+                    <label class="rating-option"><input type="radio" name="selfRate" value="2" class="option-input">
+                        <div class="rating-label">2</div>
+                    </label>
+                    <label class="rating-option"><input type="radio" name="selfRate" value="3" class="option-input">
+                        <div class="rating-label">3</div>
+                    </label>
+                    <label class="rating-option"><input type="radio" name="selfRate" value="4" class="option-input">
+                        <div class="rating-label">4</div>
+                    </label>
+                    <label class="rating-option"><input type="radio" name="selfRate" value="5" class="option-input">
+                        <div class="rating-label">5</div>
+                    </label>
+                    <label class="rating-option"><input type="radio" name="selfRate" value="6" class="option-input">
+                        <div class="rating-label">6</div>
+                    </label>
+                    <label class="rating-option"><input type="radio" name="selfRate" value="7" class="option-input">
+                        <div class="rating-label">7</div>
+                    </label>
+                    <label class="rating-option"><input type="radio" name="selfRate" value="8" class="option-input">
+                        <div class="rating-label">8</div>
+                    </label>
+                    <label class="rating-option"><input type="radio" name="selfRate" value="9" class="option-input">
+                        <div class="rating-label">9</div>
+                    </label>
+                    <label class="rating-option"><input type="radio" name="selfRate" value="10" class="option-input">
+                        <div class="rating-label">10</div>
+                    </label>
+                </div>
+
+                <div class="form-group mt-4">
+                    <label class="form-label">ما هي أكبر نقطة قوة لديك؟</label>
+                    <textarea class="form-control" name="strengths" rows="2"></textarea>
+                </div>
+            </div>
+
+            <!-- السؤال 8: الدافعية -->
+            <div class="question-card" data-step="8">
+                <span class="question-number">السؤال 8 / 10</span>
+                <h3 class="question-text">ما الذي يدفعك لتعلم هذه المهارة؟</h3>
+                <textarea class="form-control" name="motivation" required placeholder="اشرح دافعك وشغفك..."></textarea>
+            </div>
+
+            <!-- السؤال 9: المعوقات -->
+            <div class="question-card" data-step="9">
+                <span class="question-number">السؤال 9 / 10</span>
+                <h3 class="question-text">هل تتوقع أي تحديات أو صعوبات؟</h3>
+                <div class="form-group">
+                    <div class="options-grid">
+                        <label class="option-card">
+                            <input type="checkbox" name="challenges" value="time" class="option-input">
+                            <span class="option-label">ضيق الوقت</span>
+                        </label>
+                        <label class="option-card">
+                            <input type="checkbox" name="challenges" value="resources" class="option-input">
+                            <span class="option-label">نقص الأدوات/الموارد</span>
+                        </label>
+                        <label class="option-card">
+                            <input type="checkbox" name="challenges" value="guidance" class="option-input">
+                            <span class="option-label">الحاجة لتوجيه</span>
+                        </label>
+                        <label class="option-card">
+                            <input type="checkbox" name="challenges" value="none" class="option-input">
+                            <span class="option-label">لا توجد تحديات</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- السؤال 10: معلومات إضافية -->
+            <div class="question-card" data-step="10">
+                <span class="question-number">السؤال 10 / 10</span>
+                <h3 class="question-text">هل لديك أي إنجازات سابقة تود ذكرها؟</h3>
+                <p class="question-description">جوائز، مشاركات، أو أعمال سابقة (اختياري)</p>
+                <textarea class="form-control" name="achievements" rows="4"></textarea>
+            </div>
+
+            <div class="survey-actions">
+                <button type="button" class="nav-btn btn-prev" id="prevBtn" onclick="prevStep()" disabled>
+                    <i class="fas fa-arrow-right"></i> السابق
+                </button>
+                <button type="button" class="nav-btn btn-next" id="nextBtn" onclick="nextStep()">
+                    التالي <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+        </form>
+
+        <div id="successScreen" class="success-screen">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2 class="mb-3">تم إرسال الاستبيان بنجاح!</h2>
+            <p class="text-secondary mb-4">شكراً لك على إكمال الاستبيان. سيقوم مشرفك بمراجعة إجاباتك قريباً.</p>
+            <a href="index.html" class="btn btn-primary">العودة للرئيسية</a>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/survey.js"></script>
+<script src="../js/sound-effects.js"></script><script src="../js/language.js"></script><script src="../js/sound-effects.js"></script><script src="../js/language.js"></script><script src="../js/security.js"></script><script src="../js/submission-system.js"></script></body>
+
+</html>

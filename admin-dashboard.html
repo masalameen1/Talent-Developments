@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="لوحة تحكم المشرف - منصة رعاية الموهوبين">
+    <title>لوحة تحكم المشرف - منصة رعاية الموهوبين</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Admin Dashboard Styles */
+        .admin-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: var(--spacing-3xl) 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .admin-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .admin-header h1 {
+            font-size: var(--text-4xl);
+            font-weight: var(--font-extrabold);
+            margin-bottom: var(--spacing-md);
+            position: relative;
+            z-index: 1;
+        }
+
+        .admin-header p {
+            font-size: var(--text-lg);
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-xl);
+            margin: var(--spacing-3xl) 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: var(--spacing-2xl);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+            border-right: 4px solid transparent;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .stat-card.primary {
+            border-right-color: #667eea;
+        }
+
+        .stat-card.success {
+            border-right-color: #38ef7d;
+        }
+
+        .stat-card.warning {
+            border-right-color: #f5576c;
+        }
+
+        .stat-card.info {
+            border-right-color: #4facfe;
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-2xl);
+            color: white;
+        }
+
+        .stat-icon.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .stat-icon.success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .stat-icon.warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .stat-icon.info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .stat-value {
+            font-size: var(--text-4xl);
+            font-weight: var(--font-extrabold);
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .stat-label {
+            font-size: var(--text-base);
+            color: var(--text-secondary);
+        }
+
+        /* Export Section */
+        .export-section {
+            background: white;
+            padding: var(--spacing-2xl);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .section-title {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-bold);
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .section-title i {
+            color: #667eea;
+        }
+
+        /* Filters */
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .filter-label {
+            font-weight: var(--font-semibold);
+            color: var(--text-primary);
+            font-size: var(--text-sm);
+        }
+
+        .filter-select,
+        .filter-input {
+            padding: var(--spacing-md);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            font-size: var(--text-base);
+            transition: all var(--transition-fast);
+            background: var(--bg-secondary);
+        }
+
+        .filter-select:focus,
+        .filter-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* Export Buttons */
+        .export-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .export-btn {
+            padding: var(--spacing-lg);
+            border: none;
+            border-radius: var(--radius-lg);
+            font-size: var(--text-base);
+            font-weight: var(--font-semibold);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-md);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .export-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .export-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .export-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .export-btn i {
+            position: relative;
+            z-index: 1;
+            font-size: var(--text-xl);
+        }
+
+        .export-btn.excel {
+            background: linear-gradient(135deg, #1e7e34 0%, #28a745 100%);
+        }
+
+        .export-btn.excel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(40, 167, 69, 0.4);
+        }
+
+        .export-btn.word {
+            background: linear-gradient(135deg, #004085 0%, #0056b3 100%);
+        }
+
+        .export-btn.word:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 86, 179, 0.4);
+        }
+
+        .export-btn.pdf {
+            background: linear-gradient(135deg, #bd2130 0%, #dc3545 100%);
+        }
+
+        .export-btn.pdf:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(220, 53, 69, 0.4);
+        }
+
+        .export-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Data Preview Table */
+        .data-preview {
+            margin-top: var(--spacing-2xl);
+            overflow-x: auto;
+        }
+
+        .preview-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .preview-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .preview-table th,
+        .preview-table td {
+            padding: var(--spacing-md);
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .preview-table th {
+            font-weight: var(--font-semibold);
+            font-size: var(--text-sm);
+        }
+
+        .preview-table tbody tr:hover {
+            background: var(--bg-secondary);
+        }
+
+        .preview-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .export-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../css/buttons-3d.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <i class="fas fa-star"></i> منصة رعاية الموهوبين
+            </a>
+
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link">الرئيسية</a></li>
+                <li><a href="admin-dashboard.html" class="navbar-link active">لوحة التحكم</a></li>
+            </ul>
+
+            <div>
+                <a href="index.html" class="btn btn-outline btn-sm">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Header -->
+    <section class="admin-header">
+        <div class="container">
+            <h1><i class="fas fa-user-shield"></i> لوحة تحكم المشرف</h1>
+            <p>إدارة وتصدير بيانات المنصة</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container" style="padding: var(--spacing-3xl) var(--spacing-lg);">
+        <!-- Alert Container -->
+        <div id="alertContainer"></div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-container">
+            <div class="stat-card primary">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value" id="totalStudents">0</div>
+                        <div class="stat-label">إجمالي الطلاب</div>
+                    </div>
+                    <div class="stat-icon primary">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card success">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value" id="totalTeachers">0</div>
+                        <div class="stat-label">إجمالي المعلمين</div>
+                    </div>
+                    <div class="stat-icon success">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card warning">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value" id="totalSkills">0</div>
+                        <div class="stat-label">إجمالي المهارات</div>
+                    </div>
+                    <div class="stat-icon warning">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card info">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value" id="totalSubmissions">0</div>
+                        <div class="stat-label">إجمالي الأعمال</div>
+                    </div>
+                    <div class="stat-icon info">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Section -->
+        <div class="export-section">
+            <h2 class="section-title">
+                <i class="fas fa-download"></i>
+                تصدير البيانات الشامل
+            </h2>
+
+            <!-- Filters -->
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label class="filter-label">المجال</label>
+                    <select class="filter-select" id="fieldFilter">
+                        <option value="">جميع المجالات</option>
+                        <option value="sports">الرياضة</option>
+                        <option value="programming">البرمجة</option>
+                        <option value="literature">الأدب</option>
+                        <option value="welding">اللحام</option>
+                        <option value="engineering">الهندسة</option>
+                        <option value="art">الرسم</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">المهارة</label>
+                    <select class="filter-select" id="skillFilter">
+                        <option value="">جميع المهارات</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">من تاريخ</label>
+                    <input type="date" class="filter-input" id="dateFrom">
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">إلى تاريخ</label>
+                    <input type="date" class="filter-input" id="dateTo">
+                </div>
+            </div>
+
+            <!-- Export Buttons -->
+            <div class="export-buttons">
+                <button class="export-btn excel" id="exportExcelBtn">
+                    <i class="fas fa-file-excel"></i>
+                    <span>تصدير إلى Excel</span>
+                </button>
+
+                <button class="export-btn word" id="exportWordBtn">
+                    <i class="fas fa-file-word"></i>
+                    <span>تصدير إلى Word</span>
+                </button>
+
+                <button class="export-btn pdf" id="exportPdfBtn">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>تصدير إلى PDF</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Data Preview -->
+        <div class="export-section">
+            <h2 class="section-title">
+                <i class="fas fa-table"></i>
+                معاينة البيانات
+            </h2>
+
+            <div class="data-preview">
+                <table class="preview-table" id="previewTable">
+                    <thead>
+                        <tr>
+                            <th>اسم الطالب</th>
+                            <th>المجال</th>
+                            <th>المهارة</th>
+                            <th>المستوى</th>
+                            <th>المعلم</th>
+                            <th>المجال الإبداعي</th>
+                            <th>التاريخ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="previewTableBody">
+                        <tr>
+                            <td colspan="7"
+                                style="text-align: center; padding: var(--spacing-2xl); color: var(--text-secondary);">
+                                <i class="fas fa-info-circle"></i> جاري تحميل البيانات...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+
+    <!-- Export Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+
+    <!-- App Scripts -->
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/export.js"></script>
+
+    <script>
+        // Initialize Firebase
+        initializeFirebase();
+
+        // Global data storage
+        let allPlatformData = [];
+
+        // Show alert message
+        function showAlert(type, message) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert ${type}`;
+            alert.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            alertContainer.appendChild(alert);
+
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+
+        // Collect all platform data
+        async function collectAllPlatformData() {
+            try {
+                showAlert('info', 'جاري جمع البيانات من قاعدة البيانات...');
+
+                // Simulate data collection (replace with actual Firebase queries)
+                const data = [
+                    {
+                        studentName: 'أحمد محمد',
+                        field: 'الرياضة',
+                        skill: 'كرة القدم',
+                        level: 'متقدم',
+                        teacher: 'محمد علي',
+                        creativeArea: 'المهارات الهجومية',
+                        date: '2024-12-01'
+                    },
+                    {
+                        studentName: 'فاطمة أحمد',
+                        field: 'البرمجة',
+                        skill: 'تطوير الويب',
+                        level: 'متوسط',
+                        teacher: 'سارة خالد',
+                        creativeArea: 'تصميم الواجهات',
+                        date: '2024-12-05'
+                    },
+                    {
+                        studentName: 'خالد عبدالله',
+                        field: 'الأدب',
+                        skill: 'القصة القصيرة',
+                        level: 'مبتدئ',
+                        teacher: 'نورا حسن',
+                        creativeArea: 'الكتابة الإبداعية',
+                        date: '2024-12-08'
+                    },
+                    {
+                        studentName: 'مريم سعيد',
+                        field: 'الرسم',
+                        skill: 'الرسم بالرصاص',
+                        level: 'متقدم',
+                        teacher: 'ليلى محمود',
+                        creativeArea: 'البورتريه',
+                        date: '2024-12-03'
+                    },
+                    {
+                        studentName: 'عمر يوسف',
+                        field: 'اللحام',
+                        skill: 'اللحام بالقوس الكهربائي',
+                        level: 'متوسط',
+                        teacher: 'حسن إبراهيم',
+                        creativeArea: 'اللحام الصناعي',
+                        date: '2024-12-07'
+                    }
+                ];
+
+                allPlatformData = data;
+
+                // Update statistics
+                document.getElementById('totalStudents').textContent = new Set(data.map(d => d.studentName)).size;
+                document.getElementById('totalTeachers').textContent = new Set(data.map(d => d.teacher)).size;
+                document.getElementById('totalSkills').textContent = new Set(data.map(d => d.skill)).size;
+                document.getElementById('totalSubmissions').textContent = data.length;
+
+                // Update preview table
+                updatePreviewTable(data);
+
+                showAlert('success', 'تم جمع البيانات بنجاح');
+                return data;
+            } catch (error) {
+                console.error('Error collecting data:', error);
+                showAlert('error', 'فشل جمع البيانات: ' + error.message);
+                return [];
+            }
+        }
+
+        // Update preview table
+        function updatePreviewTable(data) {
+            const tbody = document.getElementById('previewTableBody');
+            tbody.innerHTML = '';
+
+            if (data.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: var(--spacing-2xl); color: var(--text-secondary);">
+                            <i class="fas fa-inbox"></i> لا توجد بيانات
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            data.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.studentName}</td>
+                    <td>${item.field}</td>
+                    <td>${item.skill}</td>
+                    <td>${item.level}</td>
+                    <td>${item.teacher}</td>
+                    <td>${item.creativeArea}</td>
+                    <td>${item.date}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Filter data
+        function filterData() {
+            const fieldFilter = document.getElementById('fieldFilter').value;
+            const skillFilter = document.getElementById('skillFilter').value;
+            const dateFrom = document.getElementById('dateFrom').value;
+            const dateTo = document.getElementById('dateTo').value;
+
+            let filtered = [...allPlatformData];
+
+            if (fieldFilter) {
+                filtered = filtered.filter(item => item.field === fieldFilter);
+            }
+
+            if (skillFilter) {
+                filtered = filtered.filter(item => item.skill === skillFilter);
+            }
+
+            if (dateFrom) {
+                filtered = filtered.filter(item => item.date >= dateFrom);
+            }
+
+            if (dateTo) {
+                filtered = filtered.filter(item => item.date <= dateTo);
+            }
+
+            updatePreviewTable(filtered);
+            return filtered;
+        }
+
+        // Export to Excel
+        async function exportToExcel() {
+            const btn = document.getElementById('exportExcelBtn');
+            const originalContent = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<div class="spinner"></div><span>جاري التصدير...</span>';
+
+            try {
+                const data = filterData();
+
+                if (data.length === 0) {
+                    showAlert('error', 'لا توجد بيانات للتصدير');
+                    return;
+                }
+
+                const wb = XLSX.utils.book_new();
+                const ws = XLSX.utils.json_to_sheet(data.map(item => ({
+                    'اسم الطالب': item.studentName,
+                    'المجال': item.field,
+                    'المهارة': item.skill,
+                    'المستوى': item.level,
+                    'المعلم': item.teacher,
+                    'المجال الإبداعي': item.creativeArea,
+                    'التاريخ': item.date
+                })));
+
+                XLSX.utils.book_append_sheet(wb, ws, 'البيانات');
+                XLSX.writeFile(wb, `بيانات_المنصة_${new Date().toISOString().split('T')[0]}.xlsx`);
+
+                showAlert('success', 'تم تصدير البيانات إلى Excel بنجاح');
+            } catch (error) {
+                console.error('Export error:', error);
+                showAlert('error', 'فشل التصدير: ' + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalContent;
+            }
+        }
+
+        // Export to Word
+        async function exportToWord() {
+            const btn = document.getElementById('exportWordBtn');
+            const originalContent = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<div class="spinner"></div><span>جاري التصدير...</span>';
+
+            try {
+                const data = filterData();
+
+                if (data.length === 0) {
+                    showAlert('error', 'لا توجد بيانات للتصدير');
+                    return;
+                }
+
+                let html = `
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>تقرير بيانات المنصة</title>
+    <style>
+        body { font-family: Arial, sans-serif; direction: rtl; padding: 20px; }
+        h1 { color: #667eea; border-bottom: 3px solid #667eea; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: right; }
+        th { background-color: #667eea; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+    </style>
+    <link rel="stylesheet" href="../css/buttons-3d.css">
+</head>
+<body>
+    <h1>تقرير بيانات منصة رعاية الموهوبين</h1>
+    <p><strong>تاريخ التقرير:</strong> ${new Date().toLocaleDateString('ar-SA')}</p>
+    <p><strong>عدد السجلات:</strong> ${data.length}</p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>اسم الطالب</th>
+                <th>المجال</th>
+                <th>المهارة</th>
+                <th>المستوى</th>
+                <th>المعلم</th>
+                <th>المجال الإبداعي</th>
+                <th>التاريخ</th>
+            </tr>
+        </thead>
+        <tbody>
+`;
+
+                data.forEach(item => {
+                    html += `
+            <tr>
+                <td>${item.studentName}</td>
+                <td>${item.field}</td>
+                <td>${item.skill}</td>
+                <td>${item.level}</td>
+                <td>${item.teacher}</td>
+                <td>${item.creativeArea}</td>
+                <td>${item.date}</td>
+            </tr>`;
+                });
+
+                html += `
+        </tbody>
+    </table>
+    
+    <div style="margin-top: 40px; padding-top: 20px; border-top: 2px solid #ddd; text-align: center; color: #666;">
+        <p>تم إنشاء هذا التقرير بواسطة منصة رعاية الموهوبين</p>
+    </div>
+<script src="../js/sound-effects.js"></script><script src="../js/language.js"></script><script src="../js/sound-effects.js"></script><script src="../js/language.js"></script><script src="../js/security.js"></script><script src="../js/submission-system.js"></script></body>
+</html>`;
+
+                const blob = new Blob([html], { type: 'application/msword' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = `تقرير_المنصة_${new Date().toISOString().split('T')[0]}.doc`;
+                link.click();
+
+                showAlert('success', 'تم تصدير البيانات إلى Word بنجاح');
+            } catch (error) {
+                console.error('Export error:', error);
+                showAlert('error', 'فشل التصدير: ' + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalContent;
+            }
+        }
+
+        // Export to PDF
+        async function exportToPDF() {
+            const btn = document.getElementById('exportPdfBtn');
+            const originalContent = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<div class="spinner"></div><span>جاري التصدير...</span>';
+
+            try {
+                const data = filterData();
+
+                if (data.length === 0) {
+                    showAlert('error', 'لا توجد بيانات للتصدير');
+                    return;
+                }
+
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({
+                    orientation: 'landscape',
+                    unit: 'mm',
+                    format: 'a4'
+                });
+
+                // Add Arabic font support (you may need to add a custom font)
+                doc.setFont('helvetica');
+                doc.setFontSize(18);
+                doc.text('Talent Platform Report', 148, 20, { align: 'center' });
+
+                doc.setFontSize(12);
+                doc.text(`Date: ${new Date().toLocaleDateString()}`, 148, 30, { align: 'center' });
+                doc.text(`Total Records: ${data.length}`, 148, 37, { align: 'center' });
+
+                // Create table
+                const tableData = data.map(item => [
+                    item.studentName,
+                    item.field,
+                    item.skill,
+                    item.level,
+                    item.teacher,
+                    item.creativeArea,
+                    item.date
+                ]);
+
+                doc.autoTable({
+                    head: [['Student', 'Field', 'Skill', 'Level', 'Teacher', 'Creative Area', 'Date']],
+                    body: tableData,
+                    startY: 45,
+                    styles: {
+                        font: 'helvetica',
+                        fontSize: 9,
+                        cellPadding: 3
+                    },
+                    headStyles: {
+                        fillColor: [102, 126, 234],
+                        textColor: 255,
+                        fontStyle: 'bold'
+                    },
+                    alternateRowStyles: {
+                        fillColor: [249, 249, 249]
+                    }
+                });
+
+                doc.save(`platform_report_${new Date().toISOString().split('T')[0]}.pdf`);
+
+                showAlert('success', 'تم تصدير البيانات إلى PDF بنجاح');
+            } catch (error) {
+                console.error('Export error:', error);
+                showAlert('error', 'فشل التصدير: ' + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalContent;
+            }
+        }
+
+        // Event listeners
+        document.getElementById('exportExcelBtn').addEventListener('click', exportToExcel);
+        document.getElementById('exportWordBtn').addEventListener('click', exportToWord);
+        document.getElementById('exportPdfBtn').addEventListener('click', exportToPDF);
+
+        document.getElementById('fieldFilter').addEventListener('change', filterData);
+        document.getElementById('skillFilter').addEventListener('change', filterData);
+        document.getElementById('dateFrom').addEventListener('change', filterData);
+        document.getElementById('dateTo').addEventListener('change', filterData);
+
+        // Initialize
+        collectAllPlatformData();
+    </script>
+<script src="../js/sound-effects.js"></script><script src="../js/language.js"></script><script src="../js/sound-effects.js"></script><script src="../js/language.js"></script><script src="../js/security.js"></script><script src="../js/submission-system.js"></script></body>
+
+</html>

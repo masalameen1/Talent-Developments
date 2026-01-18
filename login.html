@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="منصة رعاية الموهوبين - اكتشف وطور مهاراتك">
+  <title>تسجيل الدخول - منصة رعاية الموهوبين</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    .auth-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: var(--spacing-lg);
+    }
+
+    .auth-card {
+      background: white;
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-2xl);
+      padding: var(--spacing-2xl);
+      max-width: 450px;
+      width: 100%;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .auth-logo {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto var(--spacing-lg);
+      background: var(--primary-gradient);
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: var(--text-3xl);
+    }
+
+    .auth-title {
+      font-size: var(--text-3xl);
+      margin-bottom: var(--spacing-sm);
+      color: var(--text-primary);
+    }
+
+    .auth-subtitle {
+      color: var(--text-secondary);
+      font-size: var(--text-base);
+    }
+
+    .auth-divider {
+      text-align: center;
+      margin: var(--spacing-xl) 0;
+      position: relative;
+    }
+
+    .auth-divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--border-color);
+    }
+
+    .auth-divider span {
+      background: white;
+      padding: 0 var(--spacing-md);
+      position: relative;
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: var(--spacing-xl);
+      color: var(--text-secondary);
+    }
+
+    .auth-footer a {
+      color: var(--primary-color);
+      font-weight: var(--font-semibold);
+    }
+
+    .password-toggle {
+      position: absolute;
+      left: var(--spacing-md);
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: var(--spacing-sm);
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .alert {
+      display: none;
+    }
+
+    .alert.show {
+      display: flex;
+    }
+  </style>
+    <link rel="stylesheet" href="../css/buttons-3d.css">
+</head>
+
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-logo" id="authLogo">
+          <i class="fas fa-star"></i>
+        </div>
+        <h1 class="auth-title" id="authTitle">مرحباً بك</h1>
+        <p class="auth-subtitle" id="authSubtitle">سجل دخولك للوصول إلى منصة رعاية الموهوبين</p>
+      </div>
+
+      <!-- Alert Messages -->
+      <div id="alert-container"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label" for="email">
+            <i class="fas fa-envelope"></i> البريد الإلكتروني
+          </label>
+          <input type="email" id="email" class="form-input" placeholder="example@email.com" required
+            autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">
+            <i class="fas fa-lock"></i> كلمة المرور
+          </label>
+          <input type="password" id="password" class="form-input" placeholder="••••••••" required
+            autocomplete="current-password">
+          <button type="button" class="password-toggle" id="togglePassword">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+
+        <div class="flex justify-between items-center mb-lg">
+          <label class="flex items-center gap-sm">
+            <input type="checkbox" id="remember">
+            <span class="text-sm">تذكرني</span>
+          </label>
+          <a href="#" class="text-sm">نسيت كلمة المرور؟</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          <i class="fas fa-sign-in-alt"></i>
+          تسجيل الدخول
+        </button>
+      </form>
+
+      <div class="auth-divider">
+        <span>أو</span>
+      </div>
+
+      <div class="auth-footer">
+        <p>ليس لديك حساب؟ <a href="register.html">سجل الآن</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+  <!-- App Scripts -->
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+
+  <script>
+    // Initialize Firebase
+    initializeFirebase();
+
+    // Detect role from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const userRole = urlParams.get('role') || 'participant';
+
+    // Customize UI based on role
+    const authContainer = document.querySelector('.auth-container');
+    const authLogo = document.getElementById('authLogo');
+    const authTitle = document.getElementById('authTitle');
+    const authSubtitle = document.getElementById('authSubtitle');
+
+    if (userRole === 'admin') {
+      authContainer.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+      authLogo.innerHTML = '<i class="fas fa-user-shield"></i>';
+      authTitle.textContent = 'بوابة المشرف';
+      authSubtitle.textContent = 'تسجيل دخول المشرفين العامين على المنصة';
+    } else {
+      authContainer.style.background = 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)';
+      authLogo.innerHTML = '<i class="fas fa-users"></i>';
+      authTitle.textContent = 'بوابة المشاركين';
+      authSubtitle.textContent = 'تسجيل دخول الطلاب والمعلمين';
+    }
+    // Password Toggle
+    document.getElementById('togglePassword').addEventListener('click', function () {
+      const passwordInput = document.getElementById('password');
+      const icon = this.querySelector('i');
+
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        passwordInput.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    });
+
+    // Form Submit
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const remember = document.getElementById('remember').checked;
+
+      try {
+        await loginUser(email, password, remember);
+      } catch (error) {
+        showAlert('error', error.message);
+      }
+    });
+
+    // Show Alert Function
+    function showAlert(type, message) {
+      const container = document.getElementById('alert-container');
+      const alert = document.createElement('div');
+      alert.className = `alert alert-${type} show`;
+      alert.innerHTML = `
+        <i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'check-circle'}"></i>
+        <span>${message}</span>
+      `;
+      container.innerHTML = '';
+      container.appendChild(alert);
+
+      setTimeout(() => {
+        alert.classList.remove('show');
+      }, 5000);
+    }
+  </script>
+<script src="../js/sound-effects.js"></script><script src="../js/language.js"></script><script src="../js/sound-effects.js"></script><script src="../js/language.js"></script><script src="../js/security.js"></script><script src="../js/submission-system.js"></script></body>
+
+</html>

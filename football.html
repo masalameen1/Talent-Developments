@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="كرة القدم - منصة رعاية الموهوبين">
+    <title>كرة القدم - منصة رعاية الموهوبين</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .skill-header {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            padding: var(--spacing-3xl) 0;
+            color: white;
+            text-align: center;
+        }
+
+        .skill-title {
+            font-size: var(--text-4xl);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .skill-subtitle {
+            font-size: var(--text-lg);
+            opacity: 0.95;
+        }
+
+        .tabs {
+            display: flex;
+            gap: var(--spacing-md);
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: var(--spacing-2xl);
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: var(--spacing-md) var(--spacing-xl);
+            background: none;
+            border: none;
+            font-size: var(--text-base);
+            font-weight: var(--font-medium);
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            color: var(--primary-color);
+        }
+
+        .tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-3xl);
+        }
+
+        .skill-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            border: 2px solid transparent;
+            text-align: center;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--success-color);
+        }
+
+        .skill-card.selected {
+            border-color: var(--success-color);
+            background: rgba(56, 239, 125, 0.05);
+        }
+
+        .skill-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto var(--spacing-md);
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-2xl);
+            color: white;
+        }
+
+        .skill-name {
+            font-size: var(--text-lg);
+            font-weight: var(--font-bold);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .skill-description {
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+        }
+
+        .resources-grid {
+            display: grid;
+            gap: var(--spacing-lg);
+        }
+
+        .resource-item {
+            background: var(--bg-primary);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: start;
+        }
+
+        .resource-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: var(--text-xl);
+            flex-shrink: 0;
+        }
+
+        .resource-content h4 {
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .resource-content p {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .upload-section {
+            background: var(--bg-primary);
+            padding: var(--spacing-2xl);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .file-upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-3xl);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--success-color);
+            background: rgba(56, 239, 125, 0.05);
+        }
+
+        .file-upload-area.dragover {
+            border-color: var(--success-color);
+            background: rgba(56, 239, 125, 0.1);
+        }
+
+        .upload-icon {
+            font-size: 60px;
+            color: var(--success-color);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .level-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .level-option {
+            position: relative;
+        }
+
+        .level-option input[type="radio"],
+        .level-option input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .level-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-lg);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .level-option input:checked+.level-label {
+            border-color: var(--success-color);
+            background: rgba(56, 239, 125, 0.05);
+        }
+
+        .excellence-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+        }
+
+        .excellence-card:hover {
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-5px);
+        }
+
+        .excellence-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .excellence-content {
+            padding: var(--spacing-xl);
+        }
+
+        .excellence-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .excellence-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: var(--font-bold);
+            font-size: var(--text-lg);
+        }
+
+        .excellence-info h4 {
+            margin: 0 0 var(--spacing-xs) 0;
+            font-size: var(--text-lg);
+        }
+
+        .excellence-meta {
+            font-size: var(--text-sm);
+            color: var(--text-tertiary);
+        }
+
+        .excellence-title {
+            font-size: var(--text-xl);
+            font-weight: var(--font-bold);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .excellence-description {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .excellence-actions {
+            display: flex;
+            gap: var(--spacing-lg);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .players-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .player-card {
+            background: var(--bg-secondary);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-xl);
+            text-align: center;
+            transition: all var(--transition-base);
+            cursor: pointer;
+        }
+
+        .player-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            background: var(--bg-primary);
+        }
+
+        .player-avatar {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--spacing-md);
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: var(--text-3xl);
+            font-weight: var(--font-bold);
+        }
+
+        .player-name {
+            font-weight: var(--font-semibold);
+            margin-bottom: var(--spacing-xs);
+            font-size: var(--text-lg);
+        }
+
+        .player-position {
+            font-size: var(--text-sm);
+            color: var(--text-tertiary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .player-country {
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+        }
+
+        .rating-display {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            margin-top: var(--spacing-md);
+        }
+
+        .rating-label {
+            font-weight: var(--font-semibold);
+            color: var(--text-primary);
+        }
+
+        .rating-value {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-bold);
+            color: var(--success-color);
+        }
+
+        .skill-rating {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .skill-rating-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .skill-rating-bar {
+            height: 8px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .skill-rating-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%);
+            transition: width var(--transition-base);
+        }
+    </style>
+    <link rel="stylesheet" href="../css/buttons-3d.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <i class="fas fa-star"></i> منصة رعاية الموهوبين
+            </a>
+
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link">الرئيسية</a></li>
+                <li><a href="resources.html" class="navbar-link">الموارد</a></li>
+            </ul>
+
+            <div id="authButtons">
+                <a href="login.html" class="btn btn-outline btn-sm">تسجيل الدخول</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <ul class="breadcrumb-list">
+                <li class="breadcrumb-item">
+                    <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <i class="fas fa-chevron-left"></i>
+                </li>
+                <li class="breadcrumb-item">
+                    <a href="field.html?id=sports">الرياضة</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <i class="fas fa-chevron-left"></i>
+                </li>
+                <li class="breadcrumb-item active">
+                    كرة القدم
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Skill Header -->
+    <section class="skill-header">
+        <div class="container">
+            <h1 class="skill-title">
+                <i class="fas fa-futbol"></i> كرة القدم
+            </h1>
+            <p class="skill-subtitle">طوّر مهاراتك في اللعبة الأكثر شعبية في العالم</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section style="padding: var(--spacing-3xl) 0;">
+        <div class="container">
+
+
+            <!-- Supervisor Registration/Info -->
+            <div class="supervisor-card" id="supervisorSection"
+                style="background: var(--bg-primary); padding: var(--spacing-xl); border-radius: var(--radius-xl); box-shadow: var(--shadow-md); margin-bottom: var(--spacing-2xl);">
+
+                <!-- No Supervisor Yet -->
+                <div id="noSupervisor" style="text-align: center; padding: var(--spacing-2xl);">
+                    <div
+                        style="width: 80px; height: 80px; margin: 0 auto var(--spacing-lg); background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; color: var(--text-tertiary); font-size: var(--text-3xl);">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3
+                        style="font-size: var(--text-xl); margin-bottom: var(--spacing-sm); color: var(--text-secondary);">
+                        لا يوجد مشرف على هذه المهارة حالياً</h3>
+                    <p style="color: var(--text-tertiary); margin-bottom: var(--spacing-lg);">إذا كنت معلماً، يمكنك
+                        التسجيل كمشرف على هذه المهارة</p>
+                    <button class="btn btn-primary" onclick="showSupervisorForm()">
+                        <i class="fas fa-user-check"></i>
+                        <span>سجل كمشرف</span>
+                    </button>
+                </div>
+
+                <!-- Supervisor Registration Form -->
+                <div id="supervisorForm" style="display: none;">
+                    <h3
+                        style="margin-bottom: var(--spacing-xl); display: flex; align-items: center; gap: var(--spacing-sm);">
+                        <i class="fas fa-user-tie" style="color: var(--success-color);"></i>
+                        <span>التسجيل كمشرف على المهارة</span>
+                    </h3>
+
+                    <form id="registerSupervisorForm">
+                        <div class="form-group">
+                            <label class="form-label" for="supervisorName"><i class="fas fa-user"></i> الاسم
+                                الكامل</label>
+                            <input type="text" id="supervisorName" class="form-input" placeholder="أدخل اسمك الكامل"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="supervisorTitle"><i class="fas fa-graduation-cap"></i> اللقب
+                                العلمي</label>
+                            <select id="supervisorTitle" class="form-input" required>
+                                <option value="">اختر اللقب</option>
+                                <option value="أ">أستاذ</option>
+                                <option value="د">دكتور</option>
+                                <option value="م">مهندس</option>
+                                <option value="كابتن">كابتن</option>
+                                <option value="أ.د">أستاذ دكتور</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="supervisorSpecialty"><i class="fas fa-award"></i>
+                                التخصص</label>
+                            <input type="text" id="supervisorSpecialty" class="form-input"
+                                placeholder="مثال: مدرب كرة قدم معتمد" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="supervisorEmail"><i class="fas fa-envelope"></i> البريد
+                                الإلكتروني</label>
+                            <input type="email" id="supervisorEmail" class="form-input" placeholder="example@email.com"
+                                required>
+                        </div>
+
+                        <div style="display: flex; gap: var(--spacing-md);">
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">
+                                <i class="fas fa-check"></i>
+                                <span>تأكيد التسجيل</span>
+                            </button>
+                            <button type="button" class="btn btn-outline" onclick="cancelSupervisorForm()">
+                                <i class="fas fa-times"></i>
+                                <span>إلغاء</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Supervisor Info (After Registration) -->
+                <div id="supervisorInfo" style="display: none;">
+                    <div style="display: flex; align-items: center; gap: var(--spacing-lg);">
+                        <div class="supervisor-avatar" id="supervisorAvatar"
+                            style="width: 80px; height: 80px; border-radius: var(--radius-full); background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: var(--text-3xl); font-weight: var(--font-bold); flex-shrink: 0;">
+                        </div>
+                        <div style="flex: 1;">
+                            <div
+                                style="display: flex; align-items: center; gap: var(--spacing-sm); margin-bottom: var(--spacing-xs);">
+                                <i class="fas fa-chalkboard-teacher" style="color: var(--success-color);"></i>
+                                <span style="font-size: var(--text-sm); color: var(--text-secondary);">المشرف على
+                                    المهارة</span>
+                            </div>
+                            <h3 id="supervisorFullName"
+                                style="font-size: var(--text-xl); font-weight: var(--font-bold); margin-bottom: var(--spacing-xs);">
+                            </h3>
+                            <p id="supervisorSpecialtyText"
+                                style="color: var(--text-secondary); font-size: var(--text-sm); margin-bottom: var(--spacing-sm);">
+                                <i class="fas fa-award"></i>
+                            </p>
+                            <div style="display: flex; gap: var(--spacing-lg); font-size: var(--text-sm);">
+                                <a id="supervisorEmailLink" href=""
+                                    style="color: var(--success-color); text-decoration: none;">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <span id="studentCount" style="color: var(--text-tertiary);">
+                                    <i class="fas fa-users"></i> 0 طالب
+                                </span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline btn-sm" onclick="alert('سيتم إضافة نظام المراسلة قريباً')">
+                            <i class="fas fa-comment"></i>
+                            <span>تواصل</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Football Skills -->
+            <div class="section-header">
+                <h2 class="section-title">اختر المهارة التي تريد تطويرها</h2>
+                <p class="section-subtitle">يمكنك اختيار مهارة واحدة أو أكثر</p>
+            </div>
+
+            <div class="skills-grid" id="skillsGrid">
+                <!-- Skills will be loaded here -->
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('participate')">
+                    <i class="fas fa-video"></i> المشاركة
+                </button>
+                <button class="tab" onclick="switchTab('excellence')">
+                    <i class="fas fa-trophy"></i> التميز
+                </button>
+                <button class="tab" onclick="switchTab('resources')">
+                    <i class="fas fa-book"></i> الموارد التدريبية
+                </button>
+                <button class="tab" onclick="switchTab('players')">
+                    <i class="fas fa-users"></i> اللاعبون المحترفون
+                </button>
+                <button class="tab" onclick="switchTab('drills')">
+                    <i class="fas fa-dumbbell"></i> التمارين
+                </button>
+                <button class="tab" onclick="switchTab('tips')">
+                    <i class="fas fa-lightbulb"></i> النصائح والتوجيهات
+                </button>
+            </div>
+
+            <!-- Tab: Participate -->
+            <div id="participate" class="tab-content active">
+                <div class="upload-section">
+                    <h3 style="margin-bottom: var(--spacing-xl);">
+                        <i class="fas fa-video"></i> شارك بفيديو مهاراتك
+                    </h3>
+
+                    <form id="participationForm">
+                        <!-- Selected Skills Display -->
+                        <div class="form-group">
+                            <label class="form-label">المهارات المختارة</label>
+                            <div id="selectedSkillsDisplay"
+                                style="padding: var(--spacing-md); background: var(--bg-secondary); border-radius: var(--radius-md); min-height: 50px;">
+                                <p style="color: var(--text-tertiary); margin: 0;">اختر مهارة واحدة أو أكثر من الأعلى
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Skill Level -->
+                        <div class="form-group">
+                            <label class="form-label">مستوى المهارة الحالي</label>
+                            <div class="level-selector">
+                                <div class="level-option">
+                                    <input type="radio" name="skillLevel" id="level-beginner" value="beginner" checked>
+                                    <label for="level-beginner" class="level-label">
+                                        <i class="fas fa-seedling"
+                                            style="font-size: var(--text-2xl); color: var(--success-color);"></i>
+                                        <span>مبتدئ</span>
+                                    </label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="skillLevel" id="level-intermediate" value="intermediate">
+                                    <label for="level-intermediate" class="level-label">
+                                        <i class="fas fa-chart-line"
+                                            style="font-size: var(--text-2xl); color: var(--warning-color);"></i>
+                                        <span>متوسط</span>
+                                    </label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="skillLevel" id="level-advanced" value="advanced">
+                                    <label for="level-advanced" class="level-label">
+                                        <i class="fas fa-trophy"
+                                            style="font-size: var(--text-2xl); color: var(--success-color);"></i>
+                                        <span>متقدم</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Video Upload -->
+                        <div class="form-group">
+                            <label class="form-label">رفع فيديو الأداء</label>
+                            <div class="file-upload-area" id="uploadArea">
+                                <div class="upload-icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <h4>اسحب الفيديو هنا أو اضغط للاختيار</h4>
+                                <p style="color: var(--text-tertiary); margin-top: var(--spacing-sm);">
+                                    الحد الأقصى: 50 ميجابايت | الصيغ المدعومة: MP4, MOV, AVI
+                                </p>
+                                <input type="file" id="videoFile" accept="video/*" style="display: none;">
+                            </div>
+                            <div id="filePreview" style="display: none; margin-top: var(--spacing-md);">
+                                <div class="alert alert-success">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span id="fileName"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Self Assessment -->
+                        <div class="form-group">
+                            <label class="form-label">تقييم ذاتي للمهارة (1-10)</label>
+                            <input type="range" id="selfRating" min="1" max="10" value="5" class="form-range"
+                                style="width: 100%;">
+                            <div class="rating-display">
+                                <span class="rating-label">التقييم:</span>
+                                <span class="rating-value" id="ratingValue">5</span>
+                                <span style="color: var(--text-tertiary);">/ 10</span>
+                            </div>
+                        </div>
+
+                        <!-- Video Title -->
+                        <div class="form-group">
+                            <label class="form-label" for="videoTitle">عنوان الفيديو</label>
+                            <input type="text" id="videoTitle" class="form-input" placeholder="مثال: تدريب على المراوغة"
+                                required>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-group">
+                            <label class="form-label" for="description">وصف الأداء</label>
+                            <textarea id="description" class="form-textarea"
+                                placeholder="صف ما قمت به في الفيديو، التحديات التي واجهتك، وما تريد تحسينه..."
+                                rows="4"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i>
+                            إرسال المشاركة
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tab: Excellence -->
+            <div id="excellence" class="tab-content">
+                <div class="section-header" style="margin-bottom: var(--spacing-xl);">
+                    <h3 class="section-title" style="font-size: var(--text-2xl);">الأعمال المميزة</h3>
+                    <p class="section-subtitle">أفضل المشاركات من لاعبينا الموهوبين</p>
+                </div>
+
+                <div class="grid grid-cols-1" style="gap: var(--spacing-xl);" id="excellenceList">
+                    <!-- Excellence works will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Tab: Resources -->
+            <div id="resources" class="tab-content">
+                <div class="resources-grid" id="resourcesList">
+                    <!-- Resources will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Tab: Players -->
+            <div id="players" class="tab-content">
+                <div class="players-list" id="playersList">
+                    <!-- Players will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Tab: Drills -->
+            <div id="drills" class="tab-content">
+                <div class="resources-grid" id="drillsList">
+                    <!-- Drills will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Tab: Tips -->
+            <div id="tips" class="tab-content">
+                <div class="resources-grid" id="tipsList">
+                    <!-- Tips will be loaded dynamically -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+
+    <!-- App Scripts -->
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/upload.js"></script>
+
+    <script>
+        // Initialize Firebase
+        initializeFirebase();
+
+        let selectedFile = null;
+        let selectedSkills = [];
+
+        // Football Skills
+        const footballSkills = [
+            { id: 'dribbling', name: 'المراوغة', icon: 'fa-running', description: 'التحكم بالكرة والمراوغة' },
+            { id: 'passing', name: 'التمرير', icon: 'fa-exchange-alt', description: 'دقة وقوة التمرير' },
+            { id: 'shooting', name: 'التسديد', icon: 'fa-bullseye', description: 'التسديد على المرمى' },
+            { id: 'control', name: 'السيطرة', icon: 'fa-hand-paper', description: 'السيطرة على الكرة' },
+            { id: 'heading', name: 'ضرب الرأس', icon: 'fa-head-side', description: 'اللعب بالرأس' },
+            { id: 'defending', name: 'الدفاع', icon: 'fa-shield-alt', description: 'المهارات الدفاعية' },
+            { id: 'goalkeeping', name: 'حراسة المرمى', icon: 'fa-hand-rock', description: 'مهارات حارس المرمى' },
+            { id: 'freekick', name: 'الركلات الحرة', icon: 'fa-futbol', description: 'تنفيذ الركلات الحرة' }
+        ];
+
+        // Load Skills Grid
+        function loadSkills() {
+            const skillsGrid = document.getElementById('skillsGrid');
+            skillsGrid.innerHTML = '';
+
+            footballSkills.forEach(skill => {
+                const card = document.createElement('div');
+                card.className = 'skill-card';
+                card.onclick = () => toggleSkill(skill.id);
+                card.id = `skill-${skill.id}`;
+                card.innerHTML = `
+          <div class="skill-icon">
+            <i class="fas ${skill.icon}"></i>
+          </div>
+          <div class="skill-name">${skill.name}</div>
+          <div class="skill-description">${skill.description}</div>
+        `;
+                skillsGrid.appendChild(card);
+            });
+        }
+
+        // Toggle Skill Selection
+        function toggleSkill(skillId) {
+            const card = document.getElementById(`skill-${skillId}`);
+            const index = selectedSkills.indexOf(skillId);
+
+            if (index > -1) {
+                selectedSkills.splice(index, 1);
+                card.classList.remove('selected');
+            } else {
+                selectedSkills.push(skillId);
+                card.classList.add('selected');
+            }
+
+            updateSelectedSkillsDisplay();
+        }
+
+        // Update Selected Skills Display
+        function updateSelectedSkillsDisplay() {
+            const display = document.getElementById('selectedSkillsDisplay');
+
+            if (selectedSkills.length === 0) {
+                display.innerHTML = '<p style="color: var(--text-tertiary); margin: 0;">اختر مهارة واحدة أو أكثر من الأعلى</p>';
+            } else {
+                const skillNames = selectedSkills.map(id => {
+                    const skill = footballSkills.find(s => s.id === id);
+                    return skill ? skill.name : '';
+                });
+
+                display.innerHTML = skillNames.map(name =>
+                    `<span class="badge badge-success" style="margin-left: var(--spacing-sm);">${name}</span>`
+                ).join('');
+            }
+        }
+
+        // Tab Switching
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Rating Slider
+        const ratingSlider = document.getElementById('selfRating');
+        const ratingValue = document.getElementById('ratingValue');
+
+        ratingSlider.addEventListener('input', (e) => {
+            ratingValue.textContent = e.target.value;
+        });
+
+        // File Upload
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('videoFile');
+        const filePreview = document.getElementById('filePreview');
+        const fileName = document.getElementById('fileName');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            if (!file.type.startsWith('video/')) {
+                alert('يرجى اختيار ملف فيديو');
+                return;
+            }
+
+            if (file.size > 50 * 1024 * 1024) {
+                alert('حجم الملف كبير جداً. الحد الأقصى 50 ميجابايت');
+                return;
+            }
+
+            selectedFile = file;
+            fileName.textContent = `تم اختيار: ${file.name} (${formatFileSize(file.size)})`;
+            filePreview.style.display = 'block';
+        }
+
+        // Form Submission
+        document.getElementById('participationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (selectedSkills.length === 0) {
+                alert('يرجى اختيار مهارة واحدة على الأقل');
+                return;
+            }
+
+            if (!selectedFile) {
+                alert('يرجى اختيار ملف فيديو');
+                return;
+            }
+
+            const skillLevel = document.querySelector('input[name="skillLevel"]:checked').value;
+            const selfRating = document.getElementById('selfRating').value;
+            const videoTitle = document.getElementById('videoTitle').value;
+            const description = document.getElementById('description').value;
+
+            try {
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الرفع...';
+                submitBtn.disabled = true;
+
+                const uploadResult = await uploadVideo(selectedFile, 'football_submissions');
+
+                const submissionData = {
+                    skills: selectedSkills,
+                    skillLevel,
+                    selfRating: parseInt(selfRating),
+                    videoTitle,
+                    description,
+                    videoUrl: uploadResult.url,
+                    videoName: uploadResult.name,
+                    fieldId: 'sports',
+                    skillId: 'football',
+                    submittedAt: new Date()
+                };
+
+                await api.addSubmission(submissionData);
+
+                alert('تم إرسال مشاركتك بنجاح! ✅');
+                e.target.reset();
+                selectedFile = null;
+                selectedSkills = [];
+                filePreview.style.display = 'none';
+                document.querySelectorAll('.skill-card').forEach(card => card.classList.remove('selected'));
+                updateSelectedSkillsDisplay();
+                ratingValue.textContent = '5';
+
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            } catch (error) {
+                alert('حدث خطأ: ' + error.message);
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Excellence Works with Supervisor Ratings
+        const excellenceWorks = [
+            {
+                studentName: 'أحمد محمد',
+                avatar: 'أ',
+                title: 'تدريب على المراوغة والتحكم',
+                description: 'فيديو يوضح تطور مهارات المراوغة والتحكم بالكرة',
+                skills: ['المراوغة', 'السيطرة'],
+                level: 'متقدم',
+                date: '2024-12-01',
+                rating: 8,
+                supervisorRating: 8.5,
+                supervisorFeedback: 'أداء ممتاز! التحكم بالكرة جيد جداً. أنصح بالتركيز على السرعة في المراوغة.',
+                likes: 24,
+                comments: 8,
+                image: 'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800'
+            },
+            {
+                studentName: 'فهد العتيبي',
+                avatar: 'ف',
+                title: 'تمرين التسديد على المرمى',
+                description: 'تدريبات مكثفة على دقة وقوة التسديد',
+                skills: ['التسديد'],
+                level: 'متوسط',
+                date: '2024-11-28',
+                rating: 7,
+                supervisorRating: 7.5,
+                supervisorFeedback: 'جيد! دقة التسديد تحسنت بشكل ملحوظ. استمر في التدريب على القوة.',
+                likes: 18,
+                comments: 5,
+                image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800'
+            },
+            {
+                studentName: 'خالد السالم',
+                avatar: 'خ',
+                title: 'مهارات الدفاع والقطع',
+                description: 'عرض لتقنيات الدفاع الصحيحة',
+                skills: ['الدفاع'],
+                level: 'متقدم',
+                date: '2024-11-25',
+                rating: 9,
+                likes: 31,
+                comments: 12,
+                image: 'https://images.unsplash.com/photo-1606925797300-0b35e9d1794e?w=800'
+            }
+        ];
+
+        function loadExcellence() {
+            const excellenceList = document.getElementById('excellenceList');
+            excellenceList.innerHTML = '';
+
+            excellenceWorks.forEach(work => {
+                const card = document.createElement('div');
+                card.className = 'excellence-card';
+                card.innerHTML = `
+          <img src="${work.image}" alt="${work.title}" class="excellence-image" onerror="this.style.background='linear-gradient(135deg, #11998e 0%, #38ef7d 100%)'">
+          <div class="excellence-content">
+            <div class="excellence-header">
+              <div class="excellence-avatar">${work.avatar}</div>
+              <div class="excellence-info">
+                <h4>${work.studentName}</h4>
+                <div class="excellence-meta">
+                  ${work.skills.map(s => `<span class="badge badge-success">${s}</span>`).join(' ')}
+                  <span class="badge badge-primary">${work.level}</span>
+                  <span style="margin-right: var(--spacing-sm);">${work.date}</span>
+                </div>
+              </div>
+            </div>
+            <h3 class="excellence-title">${work.title}</h3>
+            <div class="excellence-description">${work.description}</div>
+            <div class="skill-rating">
+              <div class="skill-rating-header">
+                <span>التقييم الذاتي</span>
+                <span style="font-weight: var(--font-bold); color: var(--success-color);">${work.rating}/10</span>
+              </div>
+              <div class="skill-rating-bar">
+                <div class="skill-rating-fill" style="width: ${work.rating * 10}%"></div>
+              </div>
+            </div>
+            ${work.supervisorRating ? `
+            <div class="skill-rating">
+              <div class="skill-rating-header">
+                <span><i class="fas fa-chalkboard-teacher"></i> تقييم المشرف</span>
+                <span style="font-weight: var(--font-bold); color: var(--primary-color);">${work.supervisorRating}/10</span>
+              </div>
+              <div class="skill-rating-bar">
+                <div class="skill-rating-fill" style="width: ${work.supervisorRating * 10}%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);"></div>
+              </div>
+              ${work.supervisorFeedback ? `
+              <div style="margin-top: var(--spacing-sm); padding: var(--spacing-sm); background: var(--bg-secondary); border-radius: var(--radius-md); border-right: 3px solid var(--primary-color);">
+                <small style="color: var(--text-secondary);"><i class="fas fa-comment-dots"></i> ${work.supervisorFeedback}</small>
+              </div>
+              ` : ''}
+            </div>
+            ` : ''}
+            <div class="excellence-actions">
+              <button class="interaction-btn">
+                <i class="fas fa-heart"></i>
+                <span>${work.likes}</span>
+              </button>
+              <button class="interaction-btn">
+                <i class="fas fa-heart" style="color: var(--secondary-color);"></i>
+                <span>${work.loves}</span>
+              </button>
+              <button class="interaction-btn">
+                <i class="fas fa-comment"></i>
+                <span>${work.comments}</span>
+              </button>
+              <button class="btn btn-sm btn-outline" style="margin-right: auto;">
+                <i class="fas fa-play"></i> مشاهدة الفيديو
+              </button>
+            </div>
+          </div>
+        `;
+                excellenceList.appendChild(card);
+            });
+        }
+
+        // Resources
+        const resources = [
+            { icon: 'fa-book', title: 'أساسيات كرة القدم', description: 'تعلم القواعد الأساسية والتقنيات الأولية' },
+            { icon: 'fa-running', title: 'اللياقة البدنية', description: 'برامج تدريبية لتحسين اللياقة البدنية' },
+            { icon: 'fa-brain', title: 'الذكاء التكتيكي', description: 'فهم خطط اللعب والتكتيكات' },
+            { icon: 'fa-heartbeat', title: 'التغذية الرياضية', description: 'نصائح غذائية للاعبي كرة القدم' },
+            { icon: 'fa-video', title: 'تحليل المباريات', description: 'كيفية تحليل ودراسة المباريات' },
+            { icon: 'fa-medal', title: 'الروح الرياضية', description: 'أهمية الروح الرياضية والعمل الجماعي' }
+        ];
+
+        function loadResources() {
+            const resourcesList = document.getElementById('resourcesList');
+            resourcesList.innerHTML = '';
+
+            resources.forEach(resource => {
+                const item = document.createElement('div');
+                item.className = 'resource-item';
+                item.innerHTML = `
+          <div class="resource-icon">
+            <i class="fas ${resource.icon}"></i>
+          </div>
+          <div class="resource-content">
+            <h4>${resource.title}</h4>
+            <p>${resource.description}</p>
+          </div>
+        `;
+                resourcesList.appendChild(item);
+            });
+        }
+
+        // Players
+        const players = [
+            { name: 'ليونيل ميسي', position: 'مهاجم', country: 'الأرجنتين', initial: 'م' },
+            { name: 'كريستيانو رونالدو', position: 'مهاجم', country: 'البرتغال', initial: 'ر' },
+            { name: 'محمد صلاح', position: 'جناح', country: 'مصر', initial: 'ص' },
+            { name: 'كيليان مبابي', position: 'مهاجم', country: 'فرنسا', initial: 'م' },
+            { name: 'لوكا مودريتش', position: 'وسط', country: 'كرواتيا', initial: 'م' },
+            { name: 'فيرجيل فان دايك', position: 'مدافع', country: 'هولندا', initial: 'د' }
+        ];
+
+        function loadPlayers() {
+            const playersList = document.getElementById('playersList');
+            playersList.innerHTML = '';
+
+            players.forEach(player => {
+                const card = document.createElement('div');
+                card.className = 'player-card';
+                card.innerHTML = `
+          <div class="player-avatar">${player.initial}</div>
+          <div class="player-name">${player.name}</div>
+          <div class="player-position">${player.position}</div>
+          <div class="player-country">${player.country}</div>
+        `;
+                playersList.appendChild(card);
+            });
+        }
+
+        // Drills
+        const drills = [
+            { icon: 'fa-circle', title: 'تمرين المربعات', description: 'تحسين التمرير والحركة في مساحات ضيقة' },
+            { icon: 'fa-route', title: 'تمرين الزجزاج', description: 'تطوير مهارات المراوغة والسرعة' },
+            { icon: 'fa-bullseye', title: 'تمرين الدقة', description: 'تحسين دقة التسديد والتمرير' },
+            { icon: 'fa-sync', title: 'تمرين الدوران', description: 'تطوير السيطرة على الكرة والتوازن' },
+            { icon: 'fa-running', title: 'تمرين السرعة', description: 'زيادة السرعة والانطلاق' },
+            { icon: 'fa-users', title: 'تمرين 2 ضد 1', description: 'تطوير المهارات الجماعية' }
+        ];
+
+        function loadDrills() {
+            const drillsList = document.getElementById('drillsList');
+            drillsList.innerHTML = '';
+
+            drills.forEach(drill => {
+                const item = document.createElement('div');
+                item.className = 'resource-item';
+                item.innerHTML = `
+          <div class="resource-icon">
+            <i class="fas ${drill.icon}"></i>
+          </div>
+          <div class="resource-content">
+            <h4>${drill.title}</h4>
+            <p>${drill.description}</p>
+          </div>
+        `;
+                drillsList.appendChild(item);
+            });
+        }
+
+        // Tips and Advice
+        const tips = [
+            { icon: 'fa-heartbeat', title: 'الإحماء الجيد', description: 'ابدأ دائماً بإحماء شامل لمدة 10-15 دقيقة لتجنب الإصابات' },
+            { icon: 'fa-water', title: 'الترطيب المستمر', description: 'اشرب الماء قبل وأثناء وبعد التدريب للحفاظ على الأداء' },
+            { icon: 'fa-apple-alt', title: 'التغذية السليمة', description: 'تناول وجبة متوازنة قبل التدريب بساعتين على الأقل' },
+            { icon: 'fa-bed', title: 'الراحة الكافية', description: 'احصل على 8 ساعات نوم يومياً لتعافي العضلات' },
+            { icon: 'fa-brain', title: 'التركيز الذهني', description: 'مارس تمارين التركيز والتصور الذهني لتحسين الأداء' },
+            { icon: 'fa-users', title: 'العمل الجماعي', description: 'كرة القدم لعبة جماعية - تعلم التواصل مع زملائك' },
+            { icon: 'fa-clock', title: 'الانضباط', description: 'التزم بمواعيد التدريب وكن دائماً في الوقت المحدد' },
+            { icon: 'fa-chart-line', title: 'التطور المستمر', description: 'سجل تقدمك وحدد أهدافاً واضحة للتحسين' },
+            { icon: 'fa-shoe-prints', title: 'الأحذية المناسبة', description: 'استخدم أحذية مناسبة لنوع الملعب الذي تلعب عليه' },
+            { icon: 'fa-video', title: 'مشاهدة المحترفين', description: 'تعلم من مشاهدة وتحليل أداء اللاعبين المحترفين' }
+        ];
+
+        function loadTips() {
+            const tipsList = document.getElementById('tipsList');
+            tipsList.innerHTML = '';
+
+            tips.forEach(tip => {
+                const item = document.createElement('div');
+                item.className = 'resource-item';
+                item.innerHTML = `
+          <div class="resource-icon">
+            <i class="fas ${tip.icon}"></i>
+          </div>
+          <div class="resource-content">
+            <h4>${tip.title}</h4>
+            <p>${tip.description}</p>
+          </div>
+        `;
+                tipsList.appendChild(item);
+            });
+        }
+
+        // Initialize
+        loadSkills();
+        loadExcellence();
+        loadResources();
+        loadPlayers();
+        loadDrills();
+        loadTips();
+
+        // Supervisor Registration Functions
+        function showSupervisorForm() {
+            document.getElementById('noSupervisor').style.display = 'none';
+            document.getElementById('supervisorForm').style.display = 'block';
+        }
+
+        function cancelSupervisorForm() {
+            document.getElementById('supervisorForm').style.display = 'none';
+            document.getElementById('noSupervisor').style.display = 'block';
+        }
+
+        // Handle Supervisor Registration
+        document.getElementById('registerSupervisorForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const title = document.getElementById('supervisorTitle').value;
+            const name = document.getElementById('supervisorName').value;
+            const specialty = document.getElementById('supervisorSpecialty').value;
+            const email = document.getElementById('supervisorEmail').value;
+
+            const supervisorData = {
+                title,
+                name,
+                fullName: `${title}. ${name}`,
+                specialty,
+                email,
+                skillId: 'football',
+                registeredAt: new Date().toISOString(),
+                studentCount: 0
+            };
+
+            try {
+                await firebase.firestore().collection('supervisors').add(supervisorData);
+                displaySupervisorInfo(supervisorData);
+                alert('تم تسجيلك كمشرف بنجاح! ✅');
+            } catch (error) {
+                console.error('Error registering supervisor:', error);
+                alert('حدث خطأ أثناء التسجيل: ' + error.message);
+            }
+        });
+
+        function displaySupervisorInfo(data) {
+            document.getElementById('supervisorForm').style.display = 'none';
+            document.getElementById('noSupervisor').style.display = 'none';
+            const supervisorInfo = document.getElementById('supervisorInfo');
+            supervisorInfo.style.display = 'block';
+
+            const initial = data.title || data.name.charAt(0);
+            document.getElementById('supervisorAvatar').textContent = initial;
+            document.getElementById('supervisorFullName').textContent = data.fullName;
+            document.getElementById('supervisorSpecialtyText').innerHTML = `<i class="fas fa-award"></i> ${data.specialty}`;
+            document.getElementById('supervisorEmailLink').href = `mailto:${data.email}`;
+            document.getElementById('supervisorEmailLink').innerHTML = `<i class="fas fa-envelope"></i> ${data.email}`;
+            document.getElementById('studentCount').innerHTML = `<i class="fas fa-users"></i> ${data.studentCount || 0} طالب`;
+        }
+
+        async function checkSupervisor() {
+            try {
+                const snapshot = await firebase.firestore()
+                    .collection('supervisors')
+                    .where('skillId', '==', 'football')
+                    .limit(1)
+                    .get();
+
+                if (!snapshot.empty) {
+                    const supervisorData = snapshot.docs[0].data();
+                    displaySupervisorInfo(supervisorData);
+                }
+            } catch (error) {
+                console.error('Error checking supervisor:', error);
+            }
+        }
+
+        checkSupervisor();
+    </script>
+<script src="../js/sound-effects.js"></script><script src="../js/language.js"></script><script src="../js/sound-effects.js"></script><script src="../js/language.js"></script><script src="../js/security.js"></script><script src="../js/submission-system.js"></script></body>
+
+</html>

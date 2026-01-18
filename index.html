@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="منصة رعاية الموهوبين - اكتشف وطور مهاراتك في مجالات متعددة">
+    <title>منصة رعاية الموهوبين</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/enhanced-buttons.css">
+    <link rel="stylesheet" href="../css/notifications.css">
+    <link rel="stylesheet" href="../css/gamification.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 500px;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: var(--spacing-3xl) var(--spacing-lg);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-title {
+            font-size: var(--text-5xl);
+            font-weight: var(--font-extrabold);
+            margin-bottom: var(--spacing-lg);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: var(--text-xl);
+            margin-bottom: var(--spacing-2xl);
+            opacity: 0.95;
+            animation: fadeIn 1s ease-out 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeIn 1.2s ease-out 0.4s both;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: white;
+            padding: var(--spacing-3xl) 0;
+            margin-top: -80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-2xl);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: var(--primary-gradient);
+            padding: var(--spacing-2xl);
+            border-radius: var(--radius-2xl);
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            transition: transform 0.5s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .stat-card:hover::before {
+            transform: translate(10%, 10%);
+        }
+
+        .stat-value {
+            font-size: var(--text-5xl);
+            font-weight: var(--font-extrabold);
+            margin-bottom: var(--spacing-sm);
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-label {
+            font-size: var(--text-base);
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Fields Section */
+        .fields-section {
+            padding: var(--spacing-3xl) 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            position: relative;
+        }
+
+        .fields-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.5;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--spacing-3xl);
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-size: var(--text-4xl);
+            margin-bottom: var(--spacing-md);
+            color: var(--text-primary);
+            font-weight: var(--font-extrabold);
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: var(--text-lg);
+            color: var(--text-secondary);
+        }
+
+        .fields-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-2xl);
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 1200px) {
+            .fields-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .fields-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .field-card {
+            position: relative;
+            height: 380px;
+            border-radius: var(--radius-2xl);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .field-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .field-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 100%);
+            z-index: 1;
+            transition: all var(--transition-base);
+        }
+
+        .field-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            z-index: 2;
+        }
+
+        .field-card:hover::before {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%);
+        }
+
+        .field-card:hover::after {
+            opacity: 1;
+        }
+
+        .field-card-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            transition: transform 0.6s ease;
+            filter: brightness(0.9);
+        }
+
+        .field-card:hover .field-card-bg {
+            transform: scale(1.15) rotate(2deg);
+            filter: brightness(1.1);
+        }
+
+        .field-card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: var(--spacing-2xl);
+            z-index: 3;
+            color: white;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .field-card:hover .field-card-content {
+            transform: translateY(-10px);
+        }
+
+        .field-icon {
+            font-size: 60px;
+            margin-bottom: var(--spacing-lg);
+            display: inline-block;
+            padding: var(--spacing-md);
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-full);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .field-card:hover .field-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .field-title {
+            font-size: var(--text-3xl);
+            font-weight: var(--font-extrabold);
+            margin-bottom: var(--spacing-sm);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .field-description {
+            font-size: var(--text-base);
+            opacity: 0.95;
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.6;
+        }
+
+        .field-stats {
+            display: flex;
+            gap: var(--spacing-xl);
+            font-size: var(--text-sm);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .field-stats span {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            background: rgba(255, 255, 255, 0.1);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-full);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: var(--spacing-3xl) 0;
+            background: var(--bg-primary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-xl);
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: var(--spacing-xl);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            transition: all var(--transition-base);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--spacing-lg);
+            background: var(--primary-gradient);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: var(--text-3xl);
+        }
+
+        .feature-title {
+            font-size: var(--text-xl);
+            font-weight: var(--font-bold);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+        }
+
+        /* User Menu */
+        .user-menu {
+            position: relative;
+        }
+
+        .user-menu-toggle {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: var(--spacing-sm);
+            border-radius: var(--radius-lg);
+            transition: background var(--transition-fast);
+        }
+
+        .user-menu-toggle:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .user-menu-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: var(--spacing-sm);
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            min-width: 200px;
+            display: none;
+            z-index: var(--z-dropdown);
+        }
+
+        .user-menu-dropdown.show {
+            display: block;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .user-menu-item {
+            display: block;
+            padding: var(--spacing-md) var(--spacing-lg);
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: background var(--transition-fast);
+        }
+
+        .user-menu-item:hover {
+            background: var(--bg-secondary);
+        }
+
+        .user-menu-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: var(--spacing-sm) 0;
+        }
+    </style>
+    <link rel="stylesheet" href="../css/buttons-3d.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <i class="fas fa-star"></i> منصة رعاية الموهوبين
+            </a>
+
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link active" data-i18n="nav.home">الرئيسية</a></li>
+                <li><a href="#fields" class="navbar-link" data-i18n="nav.fields">المجالات</a></li>
+                <li><a href="#about" class="navbar-link" data-i18n="nav.about">عن المنصة</a></li>
+                <li><a href="#contact" class="navbar-link" data-i18n="nav.contact">اتصل بنا</a></li>
+            </ul>
+
+            <div class="navbar-actions" style="display: flex; gap: 15px; align-items: center;">
+                <!-- Digital Clock -->
+                <div id="clockDisplay"
+                    style="font-family: monospace; font-size: 1.1rem; color: var(--text-primary); font-weight: bold; background: rgba(0,0,0,0.05); padding: 5px 10px; border-radius: 5px; border: 1px solid var(--border-color);">
+                    00:00:00
+                </div>
+                <script>
+                    function updateClock() {
+                        const now = new Date();
+                        const timeString = now.toLocaleTimeString('en-US', { hour12: false });
+                        document.getElementById('clockDisplay').innerText = timeString;
+                    }
+                    setInterval(updateClock, 1000);
+                    updateClock();
+                </script>
+
+                <button id="langToggle" class="btn btn-outline" onclick="toggleLanguage()"
+                    style="padding: 5px 15px; font-size: 0.9rem;">
+                    <i class="fas fa-globe"></i> <span id="langLabel">English</span>
+                </button>
+
+                <!-- Notification Icon -->
+                <div class="notification-wrapper" style="position: relative;">
+                    <button id="notificationBtn" class="btn btn-ghost interaction-btn" onclick="toggleNotifications()">
+                        <i class="fas fa-bell" style="font-size: 1.8rem;"></i>
+                        <span class="notification-badge" id="notificationCount" style="display: none;">0</span>
+                    </button>
+                    <!-- Notification Dropdown -->
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h3 style="font-size: 1rem; margin: 0;">الإشعارات</h3>
+                            <button class="btn-text" onclick="markAllRead()">تحديد الكل كمقروء</button>
+                        </div>
+                        <div class="notification-list" id="notificationList">
+                            <!-- Items will be populated by JS -->
+                            <div class="empty-state">لا توجد إشعارات جديدة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#settings" class="user-menu-item">
+                    <i class="fas fa-cog"></i> الإعدادات
+                </a>
+                <div class="user-menu-divider"></div>
+                <a href="#" class="user-menu-item" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </a>
+            </div>
+        </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title" data-i18n="hero.title">منصة رعاية الموهوبين</h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">اكتشف موهبتك وطوّر مهاراتك في مختلف المجالات</p>
+
+            <!-- Login Options -->
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-2xl); margin-top: var(--spacing-3xl); max-width: 800px; margin-left: auto; margin-right: auto;">
+
+                <!-- Admin Portal -->
+                <div class="login-option-card"
+                    style="background: var(--primary-gradient); padding: var(--spacing-2xl); border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); text-align: center; color: white; cursor: pointer; transition: all var(--transition-base);"
+                    onclick="window.location.href='login.html?role=admin'">
+                    <div
+                        style="width: 80px; height: 80px; margin: 0 auto var(--spacing-lg); background: rgba(255,255,255,0.2); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px);">
+                        <i class="fas fa-user-shield" style="font-size: var(--text-4xl);"></i>
+                    </div>
+                    <h3
+                        style="font-size: var(--text-2xl); margin-bottom: var(--spacing-md); font-weight: var(--font-bold);">
+                        بوابة المشرف
+                    </h3>
+                    <p style="opacity: 0.9; margin-bottom: var(--spacing-xl); font-size: var(--text-base);">
+                        للمشرفين العامين على المنصة
+                    </p>
+                    <div class="btn"
+                        style="background: white; color: var(--primary-color); width: 100%; justify-content: center; font-weight: var(--font-bold);">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>دخول المشرف</span>
+                    </div>
+                    <p style="margin-top: var(--spacing-md); font-size: var(--text-sm); opacity: 0.8;">
+                        <i class="fas fa-lock"></i> دخول آمن ومحمي
+                    </p>
+                </div>
+
+                <!-- Participants Portal -->
+                <div class="login-option-card"
+                    style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); padding: var(--spacing-2xl); border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); text-align: center; color: white; cursor: pointer; transition: all var(--transition-base);"
+                    onclick="window.location.href='login.html?role=participant'">
+                    <div
+                        style="width: 80px; height: 80px; margin: 0 auto var(--spacing-lg); background: rgba(255,255,255,0.2); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px);">
+                        <i class="fas fa-users" style="font-size: var(--text-4xl);"></i>
+                    </div>
+                    <h3
+                        style="font-size: var(--text-2xl); margin-bottom: var(--spacing-md); font-weight: var(--font-bold);">
+                        بوابة المشاركين
+                    </h3>
+                    <p style="opacity: 0.9; margin-bottom: var(--spacing-xl); font-size: var(--text-base);">
+                        للطلاب والمعلمين
+                    </p>
+                    <div class="btn"
+                        style="background: white; color: #11998e; width: 100%; justify-content: center; font-weight: var(--font-bold);">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>دخول المشاركين</span>
+                    </div>
+                    <p style="margin-top: var(--spacing-md); font-size: var(--text-sm); opacity: 0.8;">
+                        <i class="fas fa-graduation-cap"></i> طلاب ومعلمين
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Assessments Section -->
+            <div
+                style="margin-top: var(--spacing-3xl); padding-top: var(--spacing-xl); border-top: 1px solid rgba(255,255,255,0.2);">
+                <h3
+                    style="font-size: var(--text-2xl); margin-bottom: var(--spacing-lg); font-weight: var(--font-bold);">
+                    <i class="fas fa-clipboard-check"></i> التقييم والاستبيانات
+                </h3>
+                <div style="display: flex; gap: var(--spacing-lg); justify-content: center; flex-wrap: wrap;">
+                    <a href="initial-survey.html" class="btn"
+                        style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.5); color: white; padding: 12px 24px;">
+                        <i class="fas fa-play-circle"></i> التشخيص المبدئي
+                    </a>
+                    <a href="final-survey.html" class="btn"
+                        style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.5); color: white; padding: 12px 24px;">
+                        <i class="fas fa-flag-checkered"></i> التقييم النهائي
+                    </a>
+                </div>
+            </div>
+
+            <p style="text-align: center; margin-top: var(--spacing-2xl); color: var(--text-secondary);">
+                ليس لديك حساب؟
+                <a href="register.html"
+                    style="color: var(--primary-color); font-weight: var(--font-semibold); text-decoration: none;">
+                    سجّل الآن <i class="fas fa-arrow-left"></i>
+                </a>
+            </p>
+        </div>
+    </section>
+
+    <style>
+        .login-option-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-option-card:active {
+            transform: translateY(-5px) scale(1.01);
+        }
+    </style>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">6</div>
+                    <div class="stat-label" data-i18n="stats.fields">مجالات متنوعة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="studentsCount">0</div>
+                    <div class="stat-label" data-i18n="stats.students">طالب موهوب</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="teachersCount">0</div>
+                    <div class="stat-label" data-i18n="stats.teachers">معلم مشرف</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="submissionsCount">0</div>
+                    <div class="stat-label" data-i18n="stats.submissions">عمل مقدم</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Fields Section -->
+    <section class="fields-section" id="fields">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">المجالات المتاحة</h2>
+                <p class="section-subtitle">اختر المجال الذي يناسب موهبتك وابدأ رحلتك</p>
+            </div>
+
+            <div class="fields-grid" id="fieldsGrid">
+                <!-- Fields will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">لماذا منصة رعاية الموهوبين؟</h2>
+                <p class="section-subtitle">نوفر لك كل ما تحتاجه لتطوير مهاراتك</p>
+            </div>
+            <!-- Sports -->
+            <div class="field-card" onclick="window.location.href='sports.html'">
+                <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&q=80" alt="Sports"
+                    class="field-card-image">
+                <div class="field-card-content">
+                    <h3 class="field-card-title">الرياضة <span
+                            style="display:block; font-size:0.6em; opacity:0.9;">Sports</span></h3>
+                    <p class="field-card-subtitle">كرة القدم، السباحة، ألعاب القوى...</p>
+                </div>
+            </div>
+
+            <!-- Programming -->
+            <div class="field-card" onclick="window.location.href='programming.html'">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80" alt="Programming"
+                    class="field-card-image">
+                <div class="field-card-content">
+                    <h3 class="field-card-title">البرمجة <span
+                            style="display:block; font-size:0.6em; opacity:0.9;">Programming</span></h3>
+                    <p class="field-card-subtitle">تطوير الويب، الذكاء الاصطناعي، التطبيقات...</p>
+                </div>
+            </div>
+
+            <!-- Literature -->
+            <div class="field-card" onclick="window.location.href='literature.html'">
+                <img src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=800&q=80" alt="Literature"
+                    class="field-card-image">
+                <div class="field-card-content">
+                    <h3 class="field-card-title">الكتابة والأدب <span
+                            style="display:block; font-size:0.6em; opacity:0.9;">Literature</span></h3>
+                    <p class="field-card-subtitle">الشعر، القصة القصيرة، المقال...</p>
+                </div>
+            </div>
+
+            <!-- Welding -->
+            <div class="field-card" onclick="window.location.href='welding.html'">
+                <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&q=80" alt="Welding"
+                    class="field-card-image">
+                <div class="field-card-content">
+                    <h3 class="field-card-title">اللحام <span
+                            style="display:block; font-size:0.6em; opacity:0.9;">Welding</span></h3>
+                    <p class="field-card-subtitle">فن التشكيل المعدني واللحام الصناعي...</p>
+                </div>
+            </div>
+
+            <!-- Engineering -->
+            <div class="field-card" onclick="window.location.href='engineering.html'">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80" alt="Engineering"
+                    class="field-card-image">
+                <div class="field-card-content">
+                    <h3 class="field-card-title">الهندسة <span
+                            style="display:block; font-size:0.6em; opacity:0.9;">Engineering</span></h3>
+                    <p class="field-card-subtitle">التصميم الميكانيكي، الكهربائي، المعماري...</p>
+                </div>
+            </div>
+
+            <!-- Art -->
+            <div class="field-card" onclick="window.location.href='art.html'">
+                <img src="https://images.unsplash.com/photo-1560421683-6856ea585c78?w=800&q=80" alt="Art"
+                    class="field-card-image">
+                <div class="field-card-content">
+                    <h3 class="field-card-title">الرسم والفنون <span
+                            style="display:block; font-size:0.6em; opacity:0.9;">Visual Arts</span></h3>
+                    <p class="field-card-subtitle">الرسم، التصميم الرقمي، الخط العربي...</p>
+                </div>
+            </div>
+
+            <!-- Photography -->
+            <div class="field-card" onclick="window.location.href='photography.html'">
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=80" alt="Photography"
+                    class="field-card-image">
+                <div class="field-card-content">
+                    <h3 class="field-card-title">التصوير الضوئي <span
+                            style="display:block; font-size:0.6em; opacity:0.9;">Photography</span></h3>
+                    <p class="field-card-subtitle">البورتريه، الطبيعة، التصوير الليلي...</p>
+                </div>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="feature-title">إشراف متخصص</h3>
+                    <p class="feature-description">معلمون مؤهلون لمتابعة تطورك وتقييم أدائك</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title">متابعة التطور</h3>
+                    <p class="feature-description">تتبع تقدمك بمرور الوقت من خلال رسوم بيانية</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3 class="feature-title">رفع الأعمال</h3>
+                    <p class="feature-description">شارك أعمالك بصيغ متعددة: فيديو، صور، PDF</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="feature-title">تفاعل اجتماعي</h3>
+                    <p class="feature-description">احصل على إعجابات وتعليقات من المجتمع</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="feature-title">موارد تعليمية</h3>
+                    <p class="feature-description">نماذج وأدلة ونصائح لكل مجال</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3 class="feature-title">تقييم احترافي</h3>
+                    <p class="feature-description">نظام تقييم شامل لقياس مستوى الإتقان</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with Developer Tools -->
+    <footer style="background: #2d3748; color: white; padding: 40px 0; margin-top: 60px;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+                <div>
+                    <h4 style="font-size: 18px; margin-bottom: 20px; color: #a0aec0;">عن المنصة</h4>
+                    <p style="color: #cbd5e0; line-height: 1.6;">
+                        منصة رائدة لاكتشاف ورعاية الموهوبين في مختلف المجالات العلمية والأدبية والرياضية.
+                    </p>
+                </div>
+                <div>
+                    <h4 style="font-size: 18px; margin-bottom: 20px; color: #a0aec0;">روابط سريعة</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px;"><a href="index.html"
+                                style="color: #cbd5e0; text-decoration: none;">الرئيسية</a></li>
+                        <li style="margin-bottom: 10px;"><a href="literature.html"
+                                style="color: #cbd5e0; text-decoration: none;">الأدب (جديد)</a></li>
+                        <li style="margin-bottom: 10px;"><a href="admin-dashboard.html"
+                                style="color: #cbd5e0; text-decoration: none;">لوحة المشرف</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-size: 18px; margin-bottom: 20px; color: var(--primary-color);">🛠 أدوات المطور
+                        (Demo)</h4>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px;">
+                        <p style="font-size: 12px; color: #a0aec0; margin-bottom: 10px;">أدوات للمساعدة في اختبار
+                            المميزات الجديدة:</p>
+                        <button
+                            onclick="resetWelcomeSystem(); alert('تم إعادة تعيين نظام الترحيب! قم بتحديث الصفحة لرؤيته.'); location.reload();"
+                            class="btn btn-sm btn-outline"
+                            style="border-color: #a0aec0; color: white; width: 100%; text-align: center; justify-content: center;">
+                            <i class="fas fa-redo"></i> إعادة تعيين رسالة الترحيب
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div
+                style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 40px; padding-top: 20px; text-align: center; color: #718096; font-size: 14px;">
+                &copy; 2024 منصة رعاية الموهوبين. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <!-- App Scripts -->
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/welcome.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/gamification.js"></script>
+
+    <script>
+        // Initialize Firebase
+        initializeFirebase();
+
+        // Check authentication state
+        checkAuthState((authState) => {
+            if (authState.isAuthenticated) {
+                document.getElementById('authButtons').style.display = 'none';
+                document.getElementById('userMenu').style.display = 'block';
+                document.getElementById('userName').textContent = authState.userData.name;
+            }
+        });
+
+        // User menu toggle
+        document.getElementById('userMenuToggle')?.addEventListener('click', () => {
+            document.getElementById('userMenuDropdown').classList.toggle('show');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.user-menu')) {
+                document.getElementById('userMenuDropdown')?.classList.remove('show');
+            }
+        });
+
+        // Logout
+        document.getElementById('logoutBtn')?.addEventListener('click', async (e) => {
+            e.preventDefault();
+            await logoutUser();
+        });
+
+        // Load fields
+        const fieldsData = [
+            { id: 'sports', nameAr: 'الرياضة', nameEn: 'SPORT', icon: 'fa-futbol', image: 'assets/images/logos/sports.png', description: 'اكتشف مواهبك الرياضية في كرة القدم، السلة، وغيرها' },
+            { id: 'programming', nameAr: 'البرمجة', nameEn: 'PROGRAMMING', icon: 'fa-laptop-code', image: 'assets/images/logos/programming.png', description: 'تعلم البرمجة وتطوير التطبيقات والمواقع' },
+            { id: 'literature', nameAr: 'الأدب', nameEn: 'LITERATURE', icon: 'fa-pen-fancy', image: 'assets/images/logos/literature.png', description: 'عبر عن إبداعك في الشعر والقصة والخطابة' },
+            { id: 'welding', nameAr: 'اللحام', nameEn: 'WELDING', icon: 'fa-fire', description: 'تعلم فنون اللحام وتقنياته المختلفة' },
+            { id: 'engineering', nameAr: 'الهندسة', nameEn: 'ENGINEERING', icon: 'fa-cogs', image: 'assets/images/logos/engineering.png', description: 'ابتكر وصمم حلولاً هندسية للمستقبل' },
+            { id: 'art', nameAr: 'الفنون', nameEn: 'ART', icon: 'fa-palette', description: 'أطلق العنان لخيالك في الرسم والتصميم' },
+            { id: 'photography', nameAr: 'التصوير', nameEn: 'PHOTOGRAPHY', icon: 'fa-camera', description: 'وثق اللحظات واصنع الذكريات' }
+        ];
+
+        const fieldLinks = {
+            'sports': 'sports.html',
+            'programming': 'programming.html',
+            'literature': 'literature.html',
+            'welding': 'welding.html',
+            'engineering': 'engineering.html',
+            'art': 'art.html',
+            'photography': 'photography.html'
+        };
+
+        function renderFields() {
+            const grid = document.getElementById('fieldsGrid');
+            grid.innerHTML = '';
+
+            fieldsData.forEach(field => {
+                const card = document.createElement('div');
+                card.className = 'field-card';
+                card.style.position = 'relative';
+                card.style.overflow = 'hidden';
+                // Add a subtle border bottom with the field's gradient
+                card.style.borderBottom = '4px solid transparent';
+                card.style.borderImage = `var(--field-${field.id}, var(--primary-gradient)) 1`;
+
+                card.onclick = () => {
+                    const link = fieldLinks[field.id];
+                    if (link && link.startsWith('alert:')) {
+                        alert(link.split(':')[1]);
+                        window.playSuccessSound(); // Play sound on alert/action too
+                    } else if (link) {
+                        window.playSuccessSound();
+                        window.location.href = link;
+                    } else {
+                        alert('قريباً...');
+                    }
+                };
+
+                // Visual Content: Image or Icon
+                let visualContent = '';
+                if (field.image) {
+                    visualContent = `<img src="${field.image}" alt="${field.nameEn}" style="width: 100px; height: 100px; object-fit: contain; margin-bottom: var(--spacing-md); filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); transition: transform 0.3s ease;">`;
+                } else {
+                    // Use the specific field gradient for the icon
+                    visualContent = `<div class="field-icon" style="background: var(--field-${field.id}, var(--primary-gradient)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 3.5rem; margin-bottom: var(--spacing-md);"><i class="fas ${field.icon}"></i></div>`;
+                }
+
+                card.innerHTML = `
+                    <div style="height: 120px; display: flex; align-items: center; justify-content: center; width: 100%;">
+                        ${visualContent}
+                    </div>
+                    <div style="text-align: center;">
+                        <h3 class="field-title" style="margin-bottom: 0px; color: var(--primary-dark);">${field.nameAr}</h3>
+                        <span style="display: block; font-size: 0.75rem; color: var(--text-tertiary); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: var(--spacing-md); font-family: sans-serif;">${field.nameEn}</span>
+                        <p class="field-description">${field.description}</p>
+                    </div>
+                `;
+
+                // Add hover effect for image scaling via JS or CSS (CSS preferred but inline works for immediate effect)
+                card.addEventListener('mouseenter', () => {
+                    const img = card.querySelector('img');
+                    if (img) img.style.transform = 'scale(1.1)';
+                });
+                card.addEventListener('mouseleave', () => {
+                    const img = card.querySelector('img');
+                    if (img) img.style.transform = 'scale(1)';
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        renderFields();
+
+        // Update stats with real data or 0
+        document.getElementById('studentsCount').textContent = '0';
+        document.getElementById('teachersCount').textContent = '0';
+        document.getElementById('submissionsCount').textContent = '0';
+
+        // Load real stats if available
+        async function loadRealStats() {
+            try {
+                if (typeof api !== 'undefined' && api.getStats) {
+                    const stats = await api.getStats();
+                    if (stats) {
+                        animateValue('studentsCount', 0, stats.students || 0, 1000);
+                        animateValue('teachersCount', 0, stats.teachers || 0, 1000);
+                        animateValue('submissionsCount', 0, stats.submissions || 0, 1000);
+                    }
+                }
+            } catch (e) {
+                console.log('Error loading stats:', e);
+            }
+        }
+
+        loadRealStats();
+
+        // Animate stats
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            const range = end - start;
+            const increment = end > start ? 1 : -1;
+            const stepTime = Math.abs(Math.floor(duration / range));
+            let current = start;
+            const timer = setInterval(() => {
+                current += increment;
+                obj.textContent = current;
+                if (current === end) {
+                    clearInterval(timer);
+                }
+            }, stepTime);
+        }
+
+        // Trigger animations when stats section is visible
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateValue('studentsCount', 0, totalStudents, 2000);
+                    animateValue('teachersCount', 0, 24, 2000);
+                    animateValue('submissionsCount', 0, 356, 2000);
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+
+        observer.observe(document.querySelector('.stats-section'));
+    </script>
+    <script src="../js/sound-effects.js"></script>
+    <script src="../js/language.js"></script>
+    <script src="../js/sound-effects.js"></script>
+    <script src="../js/language.js"></script>
+    <script src="../js/security.js"></script>
+    <script src="../js/submission-system.js"></script>
+</body>
+
+</html>

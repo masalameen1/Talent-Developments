@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="فن القصة والرواية - منصة رعاية الموهوبين">
+    <title>القصة والرواية - منصة رعاية الموهوبين</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .skill-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: var(--spacing-3xl) 0;
+            color: white;
+            text-align: center;
+        }
+
+        .skill-title {
+            font-size: var(--text-4xl);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .skill-subtitle {
+            font-size: var(--text-lg);
+            opacity: 0.95;
+        }
+
+        .tabs {
+            display: flex;
+            gap: var(--spacing-md);
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: var(--spacing-2xl);
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: var(--spacing-md) var(--spacing-xl);
+            background: none;
+            border: none;
+            font-size: var(--text-base);
+            font-weight: var(--font-medium);
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            color: var(--primary-color);
+        }
+
+        .tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .category-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-3xl);
+        }
+
+        .category-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-2xl);
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-color);
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--spacing-lg);
+            background: var(--primary-gradient);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-3xl);
+            color: white;
+        }
+
+        .category-title {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-bold);
+            text-align: center;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .category-description {
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .resources-grid {
+            display: grid;
+            gap: var(--spacing-lg);
+        }
+
+        .resource-item {
+            background: var(--bg-primary);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: start;
+        }
+
+        .resource-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-gradient);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: var(--text-xl);
+            flex-shrink: 0;
+        }
+
+        .resource-content h4 {
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .resource-content p {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .upload-section {
+            background: var(--bg-primary);
+            padding: var(--spacing-2xl);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .file-upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-3xl);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .file-upload-area.dragover {
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .upload-icon {
+            font-size: 60px;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .level-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .level-option {
+            position: relative;
+        }
+
+        .level-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .level-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-lg);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .level-option input:checked+.level-label {
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .excellence-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+        }
+
+        .excellence-card:hover {
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-5px);
+        }
+
+        .excellence-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .excellence-content {
+            padding: var(--spacing-xl);
+        }
+
+        .excellence-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .excellence-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-full);
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: var(--font-bold);
+            font-size: var(--text-lg);
+        }
+
+        .excellence-info h4 {
+            margin: 0 0 var(--spacing-xs) 0;
+            font-size: var(--text-lg);
+        }
+
+        .excellence-meta {
+            font-size: var(--text-sm);
+            color: var(--text-tertiary);
+        }
+
+        .excellence-title {
+            font-size: var(--text-xl);
+            font-weight: var(--font-bold);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .excellence-excerpt {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-lg);
+            font-style: italic;
+            border-right: 3px solid var(--primary-color);
+            padding-right: var(--spacing-md);
+            white-space: pre-line;
+        }
+
+        .excellence-actions {
+            display: flex;
+            gap: var(--spacing-lg);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .authors-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .author-card {
+            background: var(--bg-secondary);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-xl);
+            text-align: center;
+            transition: all var(--transition-base);
+            cursor: pointer;
+        }
+
+        .author-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            background: var(--bg-primary);
+        }
+
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--spacing-md);
+            border-radius: var(--radius-full);
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: var(--text-3xl);
+            font-weight: var(--font-bold);
+        }
+
+        .author-name {
+            font-weight: var(--font-semibold);
+            margin-bottom: var(--spacing-xs);
+            font-size: var(--text-lg);
+        }
+
+        .author-specialty {
+            font-size: var(--text-sm);
+            color: var(--text-tertiary);
+        }
+
+        .books-list {
+            display: grid;
+            gap: var(--spacing-md);
+        }
+
+        .book-item {
+            background: var(--bg-secondary);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .book-cover {
+            width: 80px;
+            height: 100px;
+            background: var(--primary-gradient);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: var(--text-2xl);
+            flex-shrink: 0;
+        }
+
+        .book-info h4 {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .book-author {
+            color: var(--text-secondary);
+            font-size: var(--text-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .book-description {
+            color: var(--text-tertiary);
+            font-size: var(--text-sm);
+        }
+    </style>
+    <link rel="stylesheet" href="../css/buttons-3d.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <i class="fas fa-star"></i> منصة رعاية الموهوبين
+            </a>
+
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link">الرئيسية</a></li>
+                <li><a href="resources.html" class="navbar-link">الموارد</a></li>
+            </ul>
+
+            <div id="authButtons">
+                <a href="login.html" class="btn btn-outline btn-sm">تسجيل الدخول</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <ul class="breadcrumb-list">
+                <li class="breadcrumb-item">
+                    <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <i class="fas fa-chevron-left"></i>
+                </li>
+                <li class="breadcrumb-item">
+                    <a href="field.html?id=literature">الأدب</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <i class="fas fa-chevron-left"></i>
+                </li>
+                <li class="breadcrumb-item active">
+                    القصة والرواية
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Skill Header -->
+    <section class="skill-header">
+        <div class="container">
+            <h1 class="skill-title">
+                <i class="fas fa-book"></i> فن القصة والرواية
+            </h1>
+            <p class="skill-subtitle">تعلم كتابة القصة القصيرة والرواية الطويلة</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section style="padding: var(--spacing-3xl) 0;">
+        <div class="container">
+
+
+            <!-- Supervisor Registration/Info -->
+            <div class="supervisor-card" id="supervisorSection"
+                style="background: var(--bg-primary); padding: var(--spacing-xl); border-radius: var(--radius-xl); box-shadow: var(--shadow-md); margin-bottom: var(--spacing-2xl);">
+
+                <!-- No Supervisor Yet -->
+                <div id="noSupervisor" style="text-align: center; padding: var(--spacing-2xl);">
+                    <div
+                        style="width: 80px; height: 80px; margin: 0 auto var(--spacing-lg); background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; color: var(--text-tertiary); font-size: var(--text-3xl);">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3
+                        style="font-size: var(--text-xl); margin-bottom: var(--spacing-sm); color: var(--text-secondary);">
+                        لا يوجد مشرف على هذه المهارة حالياً</h3>
+                    <p style="color: var(--text-tertiary); margin-bottom: var(--spacing-lg);">إذا كنت معلماً، يمكنك
+                        التسجيل كمشرف على هذه المهارة</p>
+                    <button class="btn btn-primary" onclick="showSupervisorForm()">
+                        <i class="fas fa-user-check"></i>
+                        <span>سجل كمشرف</span>
+                    </button>
+                </div>
+
+                <!-- Supervisor Registration Form -->
+                <div id="supervisorForm" style="display: none;">
+                    <h3
+                        style="margin-bottom: var(--spacing-xl); display: flex; align-items: center; gap: var(--spacing-sm);">
+                        <i class="fas fa-user-tie" style="color: var(--primary-color);"></i>
+                        <span>التسجيل كمشرف على المهارة</span>
+                    </h3>
+
+                    <form id="registerSupervisorForm">
+                        <div class="form-group">
+                            <label class="form-label" for="supervisorName"><i class="fas fa-user"></i> الاسم
+                                الكامل</label>
+                            <input type="text" id="supervisorName" class="form-input" placeholder="أدخل اسمك الكامل"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="supervisorTitle"><i class="fas fa-graduation-cap"></i> اللقب
+                                العلمي</label>
+                            <select id="supervisorTitle" class="form-input" required>
+                                <option value="">اختر اللقب</option>
+                                <option value="أ">أستاذ</option>
+                                <option value="د">دكتور</option>
+                                <option value="م">مهندس</option>
+                                <option value="كابتن">كابتن</option>
+                                <option value="أ.د">أستاذ دكتور</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="supervisorSpecialty"><i class="fas fa-award"></i>
+                                التخصص</label>
+                            <input type="text" id="supervisorSpecialty" class="form-input"
+                                placeholder="مثال: متخصص في الأدب الحديث" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="supervisorEmail"><i class="fas fa-envelope"></i> البريد
+                                الإلكتروني</label>
+                            <input type="email" id="supervisorEmail" class="form-input" placeholder="example@email.com"
+                                required>
+                        </div>
+
+                        <div style="display: flex; gap: var(--spacing-md);">
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">
+                                <i class="fas fa-check"></i>
+                                <span>تأكيد التسجيل</span>
+                            </button>
+                            <button type="button" class="btn btn-outline" onclick="cancelSupervisorForm()">
+                                <i class="fas fa-times"></i>
+                                <span>إلغاء</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Supervisor Info (After Registration) -->
+                <div id="supervisorInfo" style="display: none;">
+                    <div style="display: flex; align-items: center; gap: var(--spacing-lg);">
+                        <div class="supervisor-avatar" id="supervisorAvatar"
+                            style="width: 80px; height: 80px; border-radius: var(--radius-full); background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: var(--text-3xl); font-weight: var(--font-bold); flex-shrink: 0;">
+                        </div>
+                        <div style="flex: 1;">
+                            <div
+                                style="display: flex; align-items: center; gap: var(--spacing-sm); margin-bottom: var(--spacing-xs);">
+                                <i class="fas fa-chalkboard-teacher" style="color: var(--primary-color);"></i>
+                                <span style="font-size: var(--text-sm); color: var(--text-secondary);">المشرف على
+                                    المهارة</span>
+                            </div>
+                            <h3 id="supervisorFullName"
+                                style="font-size: var(--text-xl); font-weight: var(--font-bold); margin-bottom: var(--spacing-xs);">
+                            </h3>
+                            <p id="supervisorSpecialtyText"
+                                style="color: var(--text-secondary); font-size: var(--text-sm); margin-bottom: var(--spacing-sm);">
+                                <i class="fas fa-award"></i>
+                            </p>
+                            <div style="display: flex; gap: var(--spacing-lg); font-size: var(--text-sm);">
+                                <a id="supervisorEmailLink" href=""
+                                    style="color: var(--primary-color); text-decoration: none;">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <span id="studentCount" style="color: var(--text-tertiary);">
+                                    <i class="fas fa-users"></i> 0 طالب
+                                </span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline btn-sm" onclick="alert('سيتم إضافة نظام المراسلة قريباً')">
+                            <i class="fas fa-comment"></i>
+                            <span>تواصل</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Categories -->
+            <div class="section-header">
+                <h2 class="section-title">اختر نوع الكتابة</h2>
+                <p class="section-subtitle">ابدأ رحلتك في عالم السرد</p>
+            </div>
+
+            <div class="category-cards">
+                <div class="category-card" onclick="showStoryType('short')">
+                    <div class="category-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="category-title">القصة القصيرة</h3>
+                    <p class="category-description">فن السرد المكثف والحبكة المحكمة</p>
+                </div>
+
+                <div class="category-card" onclick="showStoryType('novel')">
+                    <div class="category-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3 class="category-title">الرواية</h3>
+                    <p class="category-description">السرد الطويل وبناء العوالم الروائية</p>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('participate')">
+                    <i class="fas fa-pen"></i> المشاركة
+                </button>
+                <button class="tab" onclick="switchTab('excellence')">
+                    <i class="fas fa-trophy"></i> التميز
+                </button>
+                <button class="tab" onclick="switchTab('resources')">
+                    <i class="fas fa-book"></i> الموارد التعليمية
+                </button>
+                <button class="tab" onclick="switchTab('authors')">
+                    <i class="fas fa-users"></i> الكتّاب المشهورون
+                </button>
+                <button class="tab" onclick="switchTab('books')">
+                    <i class="fas fa-bookmark"></i> الكتب الموصى بها
+                </button>
+                <button class="tab" onclick="switchTab('techniques')">
+                    <i class="fas fa-lightbulb"></i> تقنيات الكتابة
+                </button>
+            </div>
+
+            <!-- Tab: Participate -->
+            <div id="participate" class="tab-content active">
+                <div class="upload-section">
+                    <h3 style="margin-bottom: var(--spacing-xl);">
+                        <i class="fas fa-pen-fancy"></i> شارك بعملك الأدبي
+                    </h3>
+
+                    <form id="participationForm">
+                        <!-- Story Type Selection -->
+                        <div class="form-group">
+                            <label class="form-label">نوع العمل</label>
+                            <div class="level-selector">
+                                <div class="level-option">
+                                    <input type="radio" name="storyType" id="type-short" value="short" checked>
+                                    <label for="type-short" class="level-label">
+                                        <i class="fas fa-file-alt"
+                                            style="font-size: var(--text-2xl); color: var(--primary-color);"></i>
+                                        <span>قصة قصيرة</span>
+                                    </label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="storyType" id="type-novel" value="novel">
+                                    <label for="type-novel" class="level-label">
+                                        <i class="fas fa-book-open"
+                                            style="font-size: var(--text-2xl); color: var(--primary-color);"></i>
+                                        <span>رواية</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skill Level -->
+                        <div class="form-group">
+                            <label class="form-label">مستوى المهارة</label>
+                            <div class="level-selector">
+                                <div class="level-option">
+                                    <input type="radio" name="skillLevel" id="level-beginner" value="beginner" checked>
+                                    <label for="level-beginner" class="level-label">
+                                        <i class="fas fa-seedling"
+                                            style="font-size: var(--text-2xl); color: var(--success-color);"></i>
+                                        <span>مبتدئ</span>
+                                    </label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="skillLevel" id="level-intermediate" value="intermediate">
+                                    <label for="level-intermediate" class="level-label">
+                                        <i class="fas fa-chart-line"
+                                            style="font-size: var(--text-2xl); color: var(--warning-color);"></i>
+                                        <span>متوسط</span>
+                                    </label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="skillLevel" id="level-advanced" value="advanced">
+                                    <label for="level-advanced" class="level-label">
+                                        <i class="fas fa-trophy"
+                                            style="font-size: var(--text-2xl); color: var(--primary-color);"></i>
+                                        <span>متقدم</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- File Upload (PDF) -->
+                        <div class="form-group">
+                            <label class="form-label">رفع العمل (PDF)</label>
+                            <div class="file-upload-area" id="uploadArea">
+                                <div class="upload-icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <h4>اسحب ملف PDF هنا أو اضغط للاختيار</h4>
+                                <p style="color: var(--text-tertiary); margin-top: var(--spacing-sm);">
+                                    الحد الأقصى: 10 ميجابايت | الصيغة المدعومة: PDF
+                                </p>
+                                <input type="file" id="pdfFile" accept=".pdf" style="display: none;">
+                            </div>
+                            <div id="filePreview" style="display: none; margin-top: var(--spacing-md);">
+                                <div class="alert alert-success">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span id="fileName"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Story Title -->
+                        <div class="form-group">
+                            <label class="form-label" for="storyTitle">عنوان العمل</label>
+                            <input type="text" id="storyTitle" class="form-input"
+                                placeholder="أدخل عنوان القصة أو الرواية" required>
+                        </div>
+
+                        <!-- Story Synopsis -->
+                        <div class="form-group">
+                            <label class="form-label" for="synopsis">ملخص العمل</label>
+                            <textarea id="synopsis" class="form-textarea" rows="5"
+                                placeholder="اكتب ملخصاً مختصراً للعمل..." required></textarea>
+                        </div>
+
+                        <!-- Story Excerpt -->
+                        <div class="form-group">
+                            <label class="form-label" for="excerpt">مقتطف من العمل</label>
+                            <textarea id="excerpt" class="form-textarea" rows="8"
+                                placeholder="اكتب مقتطفاً من عملك (الصفحة الأولى أو مشهد مميز)..." required></textarea>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-group">
+                            <label class="form-label" for="description">ملاحظات إضافية</label>
+                            <textarea id="description" class="form-textarea"
+                                placeholder="أضف أي ملاحظات أو معلومات إضافية..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i>
+                            إرسال المشاركة
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tab: Excellence -->
+            <div id="excellence" class="tab-content">
+                <div class="section-header" style="margin-bottom: var(--spacing-xl);">
+                    <h3 class="section-title" style="font-size: var(--text-2xl);">الأعمال المميزة</h3>
+                    <p class="section-subtitle">أفضل المشاركات من كتّابنا الموهوبين</p>
+                </div>
+
+                <div class="grid grid-cols-1" style="gap: var(--spacing-xl);" id="excellenceList">
+                    <!-- Excellence works will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Tab: Resources -->
+            <div id="resources" class="tab-content">
+                <div class="resources-grid" id="resourcesList">
+                    <!-- Resources will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Tab: Authors -->
+            <div id="authors" class="tab-content">
+                <div class="authors-list" id="authorsList">
+                    <!-- Authors will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Tab: Books -->
+            <div id="books" class="tab-content">
+                <div class="books-list" id="booksList">
+                    <!-- Books will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Tab: Writing Techniques -->
+            <div id="techniques" class="tab-content">
+                <div class="resources-grid" id="techniquesList">
+                    <!-- Techniques will be loaded dynamically -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+
+    <!-- App Scripts -->
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/upload.js"></script>
+
+    <script>
+        // Initialize Firebase
+        initializeFirebase();
+
+        let selectedFile = null;
+
+        // Tab Switching
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Show Story Type
+        function showStoryType(type) {
+            if (type === 'short') {
+                document.getElementById('type-short').checked = true;
+            } else {
+                document.getElementById('type-novel').checked = true;
+            }
+
+            switchTab('participate');
+            document.querySelector('.tab[onclick*="participate"]').classList.add('active');
+        }
+
+        // File Upload
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('pdfFile');
+        const filePreview = document.getElementById('filePreview');
+        const fileName = document.getElementById('fileName');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            if (file.type !== 'application/pdf') {
+                alert('يرجى اختيار ملف PDF');
+                return;
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                alert('حجم الملف كبير جداً. الحد الأقصى 10 ميجابايت');
+                return;
+            }
+
+            selectedFile = file;
+            fileName.textContent = `تم اختيار: ${file.name} (${formatFileSize(file.size)})`;
+            filePreview.style.display = 'block';
+        }
+
+        // Form Submission
+        document.getElementById('participationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!selectedFile) {
+                alert('يرجى اختيار ملف PDF');
+                return;
+            }
+
+            const storyType = document.querySelector('input[name="storyType"]:checked').value;
+            const skillLevel = document.querySelector('input[name="skillLevel"]:checked').value;
+            const storyTitle = document.getElementById('storyTitle').value;
+            const synopsis = document.getElementById('synopsis').value;
+            const excerpt = document.getElementById('excerpt').value;
+            const description = document.getElementById('description').value;
+
+            try {
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الرفع...';
+                submitBtn.disabled = true;
+
+                const uploadResult = await uploadPDF(selectedFile, 'story_submissions');
+
+                const submissionData = {
+                    storyType,
+                    skillLevel,
+                    storyTitle,
+                    synopsis,
+                    excerpt,
+                    description,
+                    pdfUrl: uploadResult.url,
+                    pdfName: uploadResult.name,
+                    fieldId: 'literature',
+                    skillId: 'story',
+                    submittedAt: new Date()
+                };
+
+                await api.addSubmission(submissionData);
+
+                alert('تم إرسال مشاركتك بنجاح! ✅');
+                e.target.reset();
+                selectedFile = null;
+                filePreview.style.display = 'none';
+
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            } catch (error) {
+                alert('حدث خطأ: ' + error.message);
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Excellence Works
+        const excellenceWorks = [
+            {
+                studentName: 'سارة أحمد',
+                avatar: 'س',
+                title: 'ظلال الماضي',
+                excerpt: 'في زقاق ضيق بين البيوت القديمة، كانت تجلس العجوز فاطمة تحكي للأطفال قصصاً من زمن مضى...',
+                image: 'https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?w=800',
+                type: 'قصة قصيرة',
+                level: 'متقدم',
+                likes: 167,
+                loves: 94,
+                comments: 31,
+                date: 'منذ يومين'
+            },
+            {
+                studentName: 'محمد عبدالله',
+                avatar: 'م',
+                title: 'رحلة إلى المجهول',
+                excerpt: 'الفصل الأول: البداية\nلم يكن يعلم أن قراره بركوب تلك السفينة سيغير حياته للأبد...',
+                image: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800',
+                type: 'رواية',
+                level: 'متوسط',
+                likes: 142,
+                loves: 78,
+                comments: 25,
+                date: 'منذ 4 أيام'
+            },
+            {
+                studentName: 'نورة سعيد',
+                avatar: 'ن',
+                title: 'همسات الليل',
+                excerpt: 'كانت الساعة تشير إلى منتصف الليل عندما سمعت الصوت لأول مرة...',
+                image: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800',
+                type: 'قصة قصيرة',
+                level: 'مبتدئ',
+                likes: 89,
+                loves: 52,
+                comments: 18,
+                date: 'منذ أسبوع'
+            }
+        ];
+
+        function loadExcellence() {
+            const excellenceList = document.getElementById('excellenceList');
+            excellenceList.innerHTML = '';
+
+            excellenceWorks.forEach(work => {
+                const card = document.createElement('div');
+                card.className = 'excellence-card';
+                card.innerHTML = `
+          <img src="${work.image}" alt="${work.title}" class="excellence-image" onerror="this.style.background='var(--primary-gradient)'">
+          <div class="excellence-content">
+            <div class="excellence-header">
+              <div class="excellence-avatar">${work.avatar}</div>
+              <div class="excellence-info">
+                <h4>${work.studentName}</h4>
+                <div class="excellence-meta">
+                  <span class="badge badge-primary">${work.type}</span>
+                  <span class="badge badge-success">${work.level}</span>
+                  <span style="margin-right: var(--spacing-sm);">${work.date}</span>
+                </div>
+              </div>
+            </div>
+            <h3 class="excellence-title">${work.title}</h3>
+            <div class="excellence-excerpt">${work.excerpt}</div>
+            <div class="excellence-actions">
+              <button class="interaction-btn">
+                <i class="fas fa-heart"></i>
+                <span>${work.likes}</span>
+              </button>
+              <button class="interaction-btn">
+                <i class="fas fa-heart" style="color: var(--secondary-color);"></i>
+                <span>${work.loves}</span>
+              </button>
+              <button class="interaction-btn">
+                <i class="fas fa-comment"></i>
+                <span>${work.comments}</span>
+              </button>
+              <button class="btn btn-sm btn-outline" style="margin-right: auto;">
+                <i class="fas fa-file-pdf"></i> قراءة العمل
+              </button>
+            </div>
+          </div>
+        `;
+                excellenceList.appendChild(card);
+            });
+        }
+
+        // Resources
+        const resources = {
+            short: [
+                { icon: 'fa-lightbulb', title: 'عناصر القصة القصيرة', description: 'تعرف على البناء الفني للقصة القصيرة' },
+                { icon: 'fa-compress', title: 'فن التكثيف', description: 'كيف تروي قصة كاملة في صفحات قليلة' },
+                { icon: 'fa-bolt', title: 'الحبكة المحكمة', description: 'بناء حبكة قوية ومؤثرة' },
+                { icon: 'fa-star', title: 'النهاية المفاجئة', description: 'تقنيات كتابة نهايات لا تُنسى' }
+            ],
+            novel: [
+                { icon: 'fa-book', title: 'بناء الرواية', description: 'الهيكل الأساسي للرواية الناجحة' },
+                { icon: 'fa-users', title: 'تطوير الشخصيات', description: 'خلق شخصيات حية ومقنعة' },
+                { icon: 'fa-map', title: 'بناء العالم الروائي', description: 'خلق عوالم روائية متماسكة' },
+                { icon: 'fa-stream', title: 'الحبكات المتشابكة', description: 'إدارة خطوط سردية متعددة' }
+            ]
+        };
+
+        function loadResources(type = 'short') {
+            const resourcesList = document.getElementById('resourcesList');
+            resourcesList.innerHTML = '';
+
+            resources[type].forEach(resource => {
+                const item = document.createElement('div');
+                item.className = 'resource-item';
+                item.innerHTML = `
+          <div class="resource-icon">
+            <i class="fas ${resource.icon}"></i>
+          </div>
+          <div class="resource-content">
+            <h4>${resource.title}</h4>
+            <p>${resource.description}</p>
+          </div>
+        `;
+                resourcesList.appendChild(item);
+            });
+        }
+
+        // Authors
+        const authors = {
+            short: [
+                { name: 'يوسف إدريس', specialty: 'القصة القصيرة المصرية', initial: 'ي' },
+                { name: 'زكريا تامر', specialty: 'القصة القصيرة السورية', initial: 'ز' },
+                { name: 'محمد المنسي قنديل', specialty: 'القصة القصيرة', initial: 'م' },
+                { name: 'إبراهيم أصلان', specialty: 'القصة والرواية', initial: 'إ' },
+                { name: 'غادة السمان', specialty: 'القصة القصيرة', initial: 'غ' },
+                { name: 'ليلى العثمان', specialty: 'القصة القصيرة الخليجية', initial: 'ل' }
+            ],
+            novel: [
+                { name: 'نجيب محفوظ', specialty: 'الرواية العربية', initial: 'ن' },
+                { name: 'عبدالرحمن منيف', specialty: 'الرواية التاريخية', initial: 'ع' },
+                { name: 'غسان كنفاني', specialty: 'الرواية الفلسطينية', initial: 'غ' },
+                { name: 'أحلام مستغانمي', specialty: 'الرواية الرومانسية', initial: 'أ' },
+                { name: 'رجاء عالم', specialty: 'الرواية السعودية', initial: 'ر' },
+                { name: 'إبراهيم الكوني', specialty: 'الرواية الصحراوية', initial: 'إ' }
+            ]
+        };
+
+        function loadAuthors(type = 'short') {
+            const authorsList = document.getElementById('authorsList');
+            authorsList.innerHTML = '';
+
+            authors[type].forEach(author => {
+                const card = document.createElement('div');
+                card.className = 'author-card';
+                card.innerHTML = `
+          <div class="author-avatar">${author.initial}</div>
+          <div class="author-name">${author.name}</div>
+          <div class="author-specialty">${author.specialty}</div>
+        `;
+                authorsList.appendChild(card);
+            });
+        }
+
+        // Books
+        const books = {
+            short: [
+                { title: 'أرخص ليالي', author: 'يوسف إدريس', description: 'مجموعة قصصية رائدة في الأدب العربي' },
+                { title: 'النمور في اليوم العاشر', author: 'زكريا تامر', description: 'قصص قصيرة رمزية عميقة' },
+                { title: 'دنيا الله', author: 'يوسف القعيد', description: 'قصص من الواقع المصري' }
+            ],
+            novel: [
+                { title: 'الثلاثية', author: 'نجيب محفوظ', description: 'تحفة الرواية العربية الحديثة' },
+                { title: 'مدن الملح', author: 'عبدالرحمن منيف', description: 'ملحمة روائية عن التحولات الاجتماعية' },
+                { title: 'رجال في الشمس', author: 'غسان كنفاني', description: 'رواية عن المعاناة الفلسطينية' },
+                { title: 'ذاكرة الجسد', author: 'أحلام مستغانمي', description: 'رواية رومانسية معاصرة' }
+            ]
+        };
+
+        function loadBooks(type = 'short') {
+            const booksList = document.getElementById('booksList');
+            booksList.innerHTML = '';
+
+            books[type].forEach(book => {
+                const item = document.createElement('div');
+                item.className = 'book-item';
+                item.innerHTML = `
+          <div class="book-cover">
+            <i class="fas fa-book"></i>
+          </div>
+          <div class="book-info">
+            <h4>${book.title}</h4>
+            <div class="book-author">المؤلف: ${book.author}</div>
+            <div class="book-description">${book.description}</div>
+          </div>
+        `;
+                booksList.appendChild(item);
+            });
+        }
+
+        // Writing Techniques
+        const techniques = [
+            { icon: 'fa-pen-nib', title: 'الوصف الحسي', description: 'استخدام الحواس الخمس في الكتابة' },
+            { icon: 'fa-comments', title: 'الحوار الطبيعي', description: 'كتابة حوارات واقعية ومؤثرة' },
+            { icon: 'fa-eye', title: 'وجهة النظر', description: 'اختيار الراوي المناسب للقصة' },
+            { icon: 'fa-clock', title: 'إدارة الزمن', description: 'التعامل مع الزمن في السرد' },
+            { icon: 'fa-map-marked', title: 'المكان', description: 'خلق أماكن حية في خيال القارئ' },
+            { icon: 'fa-heart', title: 'الصراع', description: 'بناء صراعات درامية مقنعة' }
+        ];
+
+        function loadTechniques() {
+            const techniquesList = document.getElementById('techniquesList');
+            techniquesList.innerHTML = '';
+
+            techniques.forEach(technique => {
+                const item = document.createElement('div');
+                item.className = 'resource-item';
+                item.innerHTML = `
+          <div class="resource-icon">
+            <i class="fas ${technique.icon}"></i>
+          </div>
+          <div class="resource-content">
+            <h4>${technique.title}</h4>
+            <p>${technique.description}</p>
+          </div>
+        `;
+                techniquesList.appendChild(item);
+            });
+        }
+
+        // Initialize
+        loadExcellence();
+        loadResources('short');
+        loadAuthors('short');
+        loadBooks('short');
+        loadTechniques();
+
+        // Supervisor Registration Functions
+        function showSupervisorForm() {
+            document.getElementById('noSupervisor').style.display = 'none';
+            document.getElementById('supervisorForm').style.display = 'block';
+        }
+
+        function cancelSupervisorForm() {
+            document.getElementById('supervisorForm').style.display = 'none';
+            document.getElementById('noSupervisor').style.display = 'block';
+        }
+
+        document.getElementById('registerSupervisorForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const title = document.getElementById('supervisorTitle').value;
+            const name = document.getElementById('supervisorName').value;
+            const specialty = document.getElementById('supervisorSpecialty').value;
+            const email = document.getElementById('supervisorEmail').value;
+
+            const supervisorData = {
+                title,
+                name,
+                fullName: `${title}. ${name}`,
+                specialty,
+                email,
+                skillId: 'story',
+                registeredAt: new Date().toISOString(),
+                studentCount: 0
+            };
+
+            try {
+                await firebase.firestore().collection('supervisors').add(supervisorData);
+                displaySupervisorInfo(supervisorData);
+                alert('تم تسجيلك كمشرف بنجاح! ✅');
+            } catch (error) {
+                console.error('Error registering supervisor:', error);
+                alert('حدث خطأ أثناء التسجيل: ' + error.message);
+            }
+        });
+
+        function displaySupervisorInfo(data) {
+            document.getElementById('supervisorForm').style.display = 'none';
+            document.getElementById('noSupervisor').style.display = 'none';
+            const supervisorInfo = document.getElementById('supervisorInfo');
+            supervisorInfo.style.display = 'block';
+
+            const initial = data.title || data.name.charAt(0);
+            document.getElementById('supervisorAvatar').textContent = initial;
+            document.getElementById('supervisorFullName').textContent = data.fullName;
+            document.getElementById('supervisorSpecialtyText').innerHTML = `<i class="fas fa-award"></i> ${data.specialty}`;
+            document.getElementById('supervisorEmailLink').href = `mailto:${data.email}`;
+            document.getElementById('supervisorEmailLink').innerHTML = `<i class="fas fa-envelope"></i> ${data.email}`;
+            document.getElementById('studentCount').innerHTML = `<i class="fas fa-users"></i> ${data.studentCount || 0} طالب`;
+        }
+
+        async function checkSupervisor() {
+            try {
+                const snapshot = await firebase.firestore()
+                    .collection('supervisors')
+                    .where('skillId', '==', 'story')
+                    .limit(1)
+                    .get();
+
+                if (!snapshot.empty) {
+                    const supervisorData = snapshot.docs[0].data();
+                    displaySupervisorInfo(supervisorData);
+                }
+            } catch (error) {
+                console.error('Error checking supervisor:', error);
+            }
+        }
+
+        checkSupervisor();
+
+        // Listen to story type changes
+        document.querySelectorAll('input[name="storyType"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const type = e.target.value;
+                loadResources(type);
+                loadAuthors(type);
+                loadBooks(type);
+            });
+        });
+    </script>
+<script src="../js/sound-effects.js"></script><script src="../js/language.js"></script><script src="../js/sound-effects.js"></script><script src="../js/language.js"></script><script src="../js/security.js"></script><script src="../js/submission-system.js"></script></body>
+
+</html>

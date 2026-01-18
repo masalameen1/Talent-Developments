@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استبيان التقييم النهائي - منصة رعاية الموهوبين</title>
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/survey.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/buttons-3d.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand"><i class="fas fa-star"></i> منصة رعاية الموهوبين</a>
+        </div>
+    </nav>
+
+    <div class="survey-container">
+        <header class="survey-header">
+            <h1 class="survey-title">استبيان التقييم النهائي</h1>
+            <p class="survey-subtitle">
+                نبارك لك إتمام فترة التدريب! 🎓
+                <br>
+                نرجو منك تعبئة هذا الاستبيان لتقييم تجربتك وقياس مدى تطور مهاراتك.
+            </p>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-text">نسبة الإنجاز: <span id="progressText">0%</span></div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <form id="finalSurveyForm" onsubmit="return false;">
+            <!-- السؤال 1: معلومات البرنامج -->
+            <div class="question-card active" data-step="1">
+                <span class="question-number">السؤال 1 / 8</span>
+                <h3 class="question-text">معلومات البرنامج التدريبي</h3>
+                <div class="grid-gap-20">
+                    <div class="form-group">
+                        <label class="form-label">الاسم الكامل</label>
+                        <input type="text" class="form-control" name="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">المجال التدريبي</label>
+                        <select class="form-control" name="field" required>
+                            <option value="">اختر المجال...</option>
+                            <option value="sports">الرياضة</option>
+                            <option value="programming">البرمجة</option>
+                            <option value="literature">الأدب</option>
+                            <option value="welding">اللحام</option>
+                            <option value="drawing">الرسم</option>
+                            <option value="engineering">الهندسة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">عدد الجلسات التدريبية التي حضرتها</label>
+                        <input type="number" class="form-control" name="sessionsCount" min="0">
+                    </div>
+                </div>
+            </div>
+
+            <!-- السؤال 2: مستوى التحسن -->
+            <div class="question-card" data-step="2">
+                <span class="question-number">السؤال 2 / 8</span>
+                <h3 class="question-text">كيف تقيم مستوى تحسنك؟</h3>
+
+                <div class="form-group mb-4">
+                    <label class="form-label">مستواك قبل التدريب (1-10)</label>
+                    <div class="rating-scale">
+                        <label class="rating-option"><input type="radio" name="levelBefore" value="1"
+                                class="option-input">
+                            <div class="rating-label">1</div>
+                        </label>
+                        <label class="rating-option"><input type="radio" name="levelBefore" value="3"
+                                class="option-input">
+                            <div class="rating-label">3</div>
+                        </label>
+                        <label class="rating-option"><input type="radio" name="levelBefore" value="5"
+                                class="option-input">
+                            <div class="rating-label">5</div>
+                        </label>
+                        <label class="rating-option"><input type="radio" name="levelBefore" value="7"
+                                class="option-input">
+                            <div class="rating-label">7</div>
+                        </label>
+                        <label class="rating-option"><input type="radio" name="levelBefore" value="9"
+                                class="option-input">
+                            <div class="rating-label">9</div>
+                        </label>
+                        <label class="rating-option"><input type="radio" name="levelBefore" value="10"
+                                class="option-input">
+                            <div class="rating-label">10</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">مستواك بعد التدريب (1-10)</label>
+                    <div class="rating-scale">
+                        <label class="rating-option"><input type="radio" name="levelAfter" value="1"
+                                class="option-input">
+                            <div class="rating-label">1</div>
+                        </label>
+                        <label class="rating-option"><input type="radio" name="levelAfter" value="3"
+                                class="option-input">
+                            <div class="rating-label">3</div>
+                        </label>
+                        <label class="rating-option"><input type="radio" name="levelAfter" value="5"
+                                class="option-input">
+                            <div class="rating-label">5</div>
+                        </label>
+                        <label class="rating-option"><input type="radio" name="levelAfter" value="7"
+                                class="option-input">
+                            <div class="rating-label">7</div>
+                        </label>
+                        <label class="rating-option"><input type="radio" name="levelAfter" value="9"
+                                class="option-input">
+                            <div class="rating-label">9</div>
+                        </label>
+                        <label class="rating-option"><input type="radio" name="levelAfter" value="10"
+                                class="option-input">
+                            <div class="rating-label">10</div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- السؤال 3: الأداء العملي -->
+            <div class="question-card" data-step="3">
+                <span class="question-number">السؤال 3 / 8</span>
+                <h3 class="question-text">الأداء العملي والمشاريع</h3>
+
+                <div class="form-group">
+                    <label class="form-label">كم عدد المشاريع/المهام التي أنجزتها؟</label>
+                    <input type="number" class="form-control" name="projectsCount" min="0">
+                </div>
+
+                <div class="form-group mt-3">
+                    <label class="form-label">كيف تقيم جودة أعمالك النهائية؟</label>
+                    <div class="options-grid">
+                        <label class="option-card">
+                            <input type="radio" name="quality" value="excellent" class="option-input">
+                            <span class="option-label">ممتازة</span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="quality" value="good" class="option-input">
+                            <span class="option-label">جيدة جداً</span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="quality" value="average" class="option-input">
+                            <span class="option-label">متوسطة</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- السؤال 4: المهارات المكتسبة -->
+            <div class="question-card" data-step="4">
+                <span class="question-number">السؤال 4 / 8</span>
+                <h3 class="question-text">ما هي أهم المهارات التي اكتسبتها؟</h3>
+                <textarea class="form-control" name="skillsGained" rows="4"
+                    placeholder="عدد المهارات الجديدة التي تعلمتها..."></textarea>
+            </div>
+
+            <!-- السؤال 5: الرضا العام -->
+            <div class="question-card" data-step="5">
+                <span class="question-number">السؤال 5 / 8</span>
+                <h3 class="question-text">ما مدى رضاك عن البرنامج؟</h3>
+
+                <div class="form-group">
+                    <label class="form-label">عن المحتوى التدريبي</label>
+                    <div class="rating-scale">
+                        <label class="rating-option"><input type="radio" name="satisfactionContent" value="low"
+                                class="option-input">
+                            <div class="rating-label">☹️</div>
+                        </label>
+                        <label class="rating-option"><input type="radio" name="satisfactionContent" value="medium"
+                                class="option-input">
+                            <div class="rating-label">😐</div>
+                        </label>
+                        <label class="rating-option"><input type="radio" name="satisfactionContent" value="high"
+                                class="option-input">
+                            <div class="rating-label">😃</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group mt-3">
+                    <label class="form-label">عن أداء المشرف</label>
+                    <div class="rating-scale">
+                        <label class="rating-option"><input type="radio" name="satisfactionSupervisor" value="low"
+                                class="option-input">
+                            <div class="rating-label">☹️</div>
+                        </label>
+                        <label class="rating-option"><input type="radio" name="satisfactionSupervisor" value="medium"
+                                class="option-input">
+                            <div class="rating-label">😐</div>
+                        </label>
+                        <label class="rating-option"><input type="radio" name="satisfactionSupervisor" value="high"
+                                class="option-input">
+                            <div class="rating-label">😃</div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- السؤال 6: التطبيق العملي -->
+            <div class="question-card" data-step="6">
+                <span class="question-number">السؤال 6 / 8</span>
+                <h3 class="question-text">هل قمت بتطبيق ما تعلمته في حياتك؟</h3>
+                <div class="options-grid mb-3">
+                    <label class="option-card">
+                        <input type="radio" name="applied" value="yes" class="option-input">
+                        <span class="option-label">نعم، كثيراً</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="applied" value="some" class="option-input">
+                        <span class="option-label">إلى حد ما</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="applied" value="no" class="option-input">
+                        <span class="option-label">ليس بعد</span>
+                    </label>
+                </div>
+                <textarea class="form-control" name="applicationExamples" placeholder="اذكر مثالاً..."></textarea>
+            </div>
+
+            <!-- السؤال 7: التوصيات -->
+            <div class="question-card" data-step="7">
+                <span class="question-number">السؤال 7 / 8</span>
+                <h3 class="question-text">هل لديك أي اقتراحات لتطوير البرنامج؟</h3>
+                <textarea class="form-control" name="suggestions" rows="3"></textarea>
+
+                <div class="form-group mt-3">
+                    <label class="option-card">
+                        <input type="checkbox" name="recommend" class="option-input">
+                        <span class="option-label">✅ أوصي بهذا البرنامج لأصدقائي</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- السؤال 8: الخطوات القادمة -->
+            <div class="question-card" data-step="8">
+                <span class="question-number">السؤال 8 / 8</span>
+                <h3 class="question-text">ما هي خطوتك القادمة؟</h3>
+                <div class="options-grid">
+                    <label class="option-card">
+                        <input type="radio" name="nextStep" value="continue" class="option-input">
+                        <span class="option-label">الاستمرار للمستوى التالي</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="nextStep" value="new_skill" class="option-input">
+                        <span class="option-label">تعلم مهارة جديدة</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="nextStep" value="practice" class="option-input">
+                        <span class="option-label">الممارسة الذاتية</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="survey-actions">
+                <button type="button" class="nav-btn btn-prev" id="prevBtn" onclick="prevStep()" disabled>
+                    <i class="fas fa-arrow-right"></i> السابق
+                </button>
+                <button type="button" class="nav-btn btn-next" id="nextBtn" onclick="nextStep()">
+                    التالي <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+        </form>
+
+        <div id="successScreen" class="success-screen">
+            <div class="success-icon">
+                <i class="fas fa-certificate"></i>
+            </div>
+            <h2 class="mb-3">أحسنت! تم إرسال تقييمك</h2>
+            <p class="text-secondary mb-4">نشكرك على مشاركتك في منصة رعاية الموهوبين. نتمنى لك دوام التوفيق والتميز!</p>
+            <div class="p-3 bg-light rounded mb-4 text-start">
+                <strong>ملخص التحسن:</strong>
+                <div class="mt-2 text-primary fw-bold" id="improvementSummary"></div>
+            </div>
+            <a href="index.html" class="btn btn-primary">العودة للرئيسية</a>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/survey.js"></script>
+<script src="../js/sound-effects.js"></script><script src="../js/language.js"></script><script src="../js/sound-effects.js"></script><script src="../js/language.js"></script><script src="../js/security.js"></script><script src="../js/submission-system.js"></script></body>
+
+</html>

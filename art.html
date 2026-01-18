@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرسم - منصة رعاية الموهوبين</title>
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .field-header {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            padding: var(--spacing-3xl) 0;
+            color: white;
+            text-align: center;
+        }
+
+        .field-title {
+            font-size: var(--text-4xl);
+            margin-bottom: var(--spacing-md);
+            font-weight: var(--font-extrabold);
+        }
+
+        .field-subtitle {
+            font-size: var(--text-lg);
+            opacity: 0.95;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--spacing-2xl);
+            margin-top: var(--spacing-3xl);
+        }
+
+        .skill-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-2xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-base);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-2xl);
+            border-color: #30cfd0;
+        }
+
+        .skill-card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: white;
+        }
+
+        .skill-card-content {
+            padding: var(--spacing-xl);
+        }
+
+        .skill-card-title {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-bold);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .skill-card-description {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.6;
+        }
+
+        .skill-card-stats {
+            display: flex;
+            gap: var(--spacing-lg);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--border-color);
+            font-size: var(--text-sm);
+            color: var(--text-tertiary);
+        }
+    </style>
+    <link rel="stylesheet" href="../css/buttons-3d.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand"><i class="fas fa-star"></i> منصة رعاية الموهوبين</a>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link">الرئيسية</a></li>
+            </ul>
+            <div id="authButtons"><a href="login.html" class="btn btn-outline btn-sm">تسجيل الدخول</a></div>
+        </div>
+    </nav>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <ul class="breadcrumb-list">
+                <li class="breadcrumb-item"><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li class="breadcrumb-item"><i class="fas fa-chevron-left"></i></li>
+                <li class="breadcrumb-item active">الرسم</li>
+            </ul>
+        </div>
+    </div>
+
+    <section class="field-header"
+        style="background: linear-gradient(135deg, #12c2e9 0%, #c471ed 50%, #f64f59 100%); padding: 80px 0; position: relative; overflow: hidden;">
+        <div class="container" style="position: relative; z-index: 2;">
+            <div style="font-size: 5rem; margin-bottom: 20px; text-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                <i class="fas fa-palette"></i>
+            </div>
+            <h1 class="field-title"
+                style="font-size: 3.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">
+                الفنون التشكيلية
+                <span style="display: block; font-size: 1.8rem; opacity: 0.9; font-weight: 300; margin-top: 5px;">Visual
+                    Arts</span>
+            </h1>
+            <p class="field-subtitle" style="font-size: 1.4rem; font-weight: 500;">أطلق العنان لإبداعك وارسم عالمك
+                بألوانك الخاصة</p>
+        </div>
+    </section>
+
+    <section style="padding: var(--spacing-3xl) 0;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">مجالات الرسم</h2>
+                <p class="section-subtitle">اختر نوع الرسم الذي يناسب موهبتك</p>
+            </div>
+
+            <div class="skills-grid">
+                <!-- Pencil Drawing - Soft Gray/Blue -->
+                <div class="skill-card" onclick="window.location.href='pencil-drawing.html'"
+                    style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);">
+                    <div class="skill-card-image">
+                        <i class="fas fa-pencil-alt"></i>
+                    </div>
+                    <div class="skill-card-content">
+                        <h3 class="skill-title">الرسم بالقلم الرصاص</h3>
+                        <p class="skill-description">
+                            فن التظليل والرسم الواقعي باستخدام أقلام الرصاص
+                        </p>
+                        <div class="skill-card-stats">
+                            <span><i class="fas fa-users"></i> <span id="pencil-students">0</span> طالب</span>
+                            <span><i class="fas fa-chalkboard-teacher"></i> <span id="pencil-supervisors">0</span>
+                                مشرف</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Watercolor - Soft Aqua/Blue -->
+                <div class="skill-card" onclick="window.location.href='watercolor.html'"
+                    style="background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);">
+                    <div class="skill-card-image">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="skill-card-content">
+                        <h3 class="skill-title">الألوان المائية</h3>
+                        <p class="skill-description">
+                            تقنيات الرسم المائي ودمج الألوان بشفافية
+                        </p>
+                        <div class="skill-card-stats">
+                            <span><i class="fas fa-users"></i> <span id="watercolor-students">0</span> طالب</span>
+                            <span><i class="fas fa-chalkboard-teacher"></i> <span id="watercolor-supervisors">0</span>
+                                مشرف</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Digital Art - Vibrant Purple/Pink -->
+                <div class="skill-card" onclick="window.location.href='digital-art.html'"
+                    style="background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);">
+                    <div class="skill-card-image">
+                        <i class="fas fa-tablet-alt"></i>
+                    </div>
+                    <div class="skill-card-content">
+                        <h3 class="skill-title">الرسم الرقمي</h3>
+                        <p class="skill-description">
+                            الإبداع الفني باستخدام التكنولوجيا والأجهزة اللوحية
+                        </p>
+                        <div class="skill-card-stats">
+                            <span><i class="fas fa-users"></i> <span id="digital-students">0</span> طالب</span>
+                            <span><i class="fas fa-chalkboard-teacher"></i> <span id="digital-supervisors">0</span>
+                                مشرف</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calligraphy - Warm Parchment/Gold -->
+                <div class="skill-card" onclick="window.location.href='calligraphy.html'"
+                    style="background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);">
+                    <div class="skill-card-image">
+                        <i class="fas fa-pen-nib"></i>
+                    </div>
+                    <div class="skill-card-content">
+                        <h3 class="skill-title">الخط العربي</h3>
+                        <p class="skill-description">
+                            فن الكتابة والزخرفة بالحروف العربية الأصيلة
+                        </p>
+                        <div class="skill-card-stats">
+                            <span><i class="fas fa-users"></i> <span id="calligraphy-students">0</span> طالب</span>
+                            <span><i class="fas fa-chalkboard-teacher"></i> <span id="calligraphy-supervisors">0</span>
+                                مشرف</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        initializeFirebase();
+        async function loadStats() {
+            try {
+                const skills = document.querySelectorAll('.skill-card');
+                for (let card of skills) {
+                    const skillName = card.querySelector('.skill-card-title').textContent;
+                    const studentsSnapshot = await firebase.firestore().collection('submissions').where('skillName', '==', skillName).get();
+                    const supervisorsSnapshot = await firebase.firestore().collection('supervisors').where('skillName', '==', skillName).get();
+                    const stats = card.querySelector('.skill-card-stats');
+                    stats.innerHTML = `<span><i class="fas fa-users"></i> ${studentsSnapshot.size} طالب</span><span><i class="fas fa-chalkboard-teacher"></i> ${supervisorsSnapshot.size} مشرف</span>`;
+                }
+            } catch (error) { console.error('Error loading stats:', error); }
+        }
+        loadStats();
+    </script>
+    <script src="../js/sound-effects.js"></script>
+    <script src="../js/language.js"></script>
+    <script src="../js/sound-effects.js"></script>
+    <script src="../js/language.js"></script>
+    <script src="../js/security.js"></script>
+    <script src="../js/submission-system.js"></script>
+</body>
+
+</html>

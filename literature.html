@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأدب - منصة رعاية الموهوبين</title>
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/enhanced-buttons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .field-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: var(--spacing-3xl) 0;
+            color: white;
+            text-align: center;
+        }
+
+        .field-title {
+            font-size: var(--text-4xl);
+            margin-bottom: var(--spacing-md);
+            font-weight: var(--font-extrabold);
+        }
+
+        .field-subtitle {
+            font-size: var(--text-lg);
+            opacity: 0.95;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--spacing-2xl);
+            margin-top: var(--spacing-3xl);
+        }
+
+        .skill-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-2xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-base);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-2xl);
+            border-color: #4facfe;
+        }
+
+        .skill-card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: white;
+        }
+
+        .skill-card-content {
+            padding: var(--spacing-xl);
+        }
+
+        .skill-card-title {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-bold);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .skill-card-description {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.6;
+        }
+
+        .skill-card-stats {
+            display: flex;
+            gap: var(--spacing-lg);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--border-color);
+            font-size: var(--text-sm);
+            color: var(--text-tertiary);
+        }
+
+        /* Language Selection */
+        .language-selector {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            margin: var(--spacing-2xl) 0;
+            padding: var(--spacing-xl);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+        }
+
+        .language-btn {
+            padding: var(--spacing-md) var(--spacing-2xl);
+            border: 2px solid #4facfe;
+            background: white;
+            color: #4facfe;
+            border-radius: var(--radius-lg);
+            font-size: var(--text-lg);
+            font-weight: var(--font-semibold);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .language-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(79, 172, 254, 0.3);
+        }
+
+        .language-btn.active {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+        }
+
+        .language-btn:active {
+            transform: translateY(1px);
+        }
+
+        .skills-section {
+            display: none;
+        }
+
+        .skills-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../css/buttons-3d.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand"><i class="fas fa-star"></i> منصة رعاية الموهوبين</a>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link">الرئيسية</a></li>
+            </ul>
+            <div id="authButtons">
+                <a href="login.html" class="btn btn-outline btn-sm">تسجيل الدخول</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <ul class="breadcrumb-list">
+                <li class="breadcrumb-item"><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li class="breadcrumb-item"><i class="fas fa-chevron-left"></i></li>
+                <li class="breadcrumb-item active">الأدب</li>
+            </ul>
+        </div>
+    </div>
+
+    <section class="field-header"
+        style="background: linear-gradient(135deg, #834d9b 0%, #d04ed6 100%); padding: 80px 0; position: relative; overflow: hidden;">
+        <div class="container" style="position: relative; z-index: 2;">
+            <div style="font-size: 5rem; margin-bottom: 20px; text-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                <i class="fas fa-feather-alt"></i>
+            </div>
+            <h1 class="field-title"
+                style="font-size: 3.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">
+                الكتابة والأدب
+                <span
+                    style="display: block; font-size: 1.8rem; opacity: 0.9; font-weight: 300; margin-top: 5px;">Literature
+                    & Writing</span>
+            </h1>
+            <p class="field-subtitle" style="font-size: 1.4rem; font-weight: 500;">عبر عن أفكارك ومشاعرك واسحر العالم
+                بفن الكلمة</p>
+        </div>
+    </section>
+
+    <section style="padding: var(--spacing-3xl) 0;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">المجالات الأدبية</h2>
+                <p class="section-subtitle">اختر اللغة والمجال الأدبي الذي يناسبك</p>
+            </div>
+
+            <!-- Language Selector -->
+            <div class="language-selector">
+                <button class="language-btn active" id="arabicBtn" onclick="switchLanguage('arabic')">
+                    <i class="fas fa-globe"></i>
+                    <span>الأدب العربي</span>
+                </button>
+                <button class="language-btn" id="englishBtn" onclick="switchLanguage('english')">
+                    <i class="fas fa-globe-americas"></i>
+                    <span>English Literature</span>
+                </button>
+            </div>
+
+            <!-- Arabic Skills Section -->
+            <div class="skills-section active" id="arabicSkills">
+                <div class="skills-grid">
+                    <div class="skill-card" onclick="window.location.href='skill.html'"
+                        style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                        <div class="skill-card-image" style="background: rgba(255,255,255,0.1); color: #555;">
+                            <i class="fas fa-feather-alt"></i>
+                        </div>
+                        <div class="skill-card-content">
+                            <h3 class="skill-card-title">الشعر العربي</h3>
+                            <p class="skill-card-description">تعلم فنون الشعر العربي بنوعيه النبطي والفصيح</p>
+                            <div class="skill-card-stats">
+                                <span><i class="fas fa-users"></i> 0 طالب</span>
+                                <span><i class="fas fa-chalkboard-teacher"></i> 0 مشرف</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card" onclick="window.location.href='story.html'"
+                        style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);">
+                        <div class="skill-card-image" style="background: rgba(0,0,0,0.05); color: #555;">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="skill-card-content">
+                            <h3 class="skill-card-title">القصة والرواية</h3>
+                            <p class="skill-card-description">تطوير مهارات كتابة القصة والرواية</p>
+                            <div class="skill-card-stats">
+                                <span><i class="fas fa-users"></i> 0 طالب</span>
+                                <span><i class="fas fa-chalkboard-teacher"></i> 0 مشرف</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card" onclick="window.location.href='article.html'"
+                        style="background: linear-gradient(to top, #fff1eb 0%, #ace0f9 100%);">
+                        <div class="skill-card-image" style="background: rgba(0,0,0,0.05); color: #555;">
+                            <i class="fas fa-pen-fancy"></i>
+                        </div>
+                        <div class="skill-card-content">
+                            <h3 class="skill-card-title">المقالة</h3>
+                            <p class="skill-card-description">كتابة المقالات الأدبية والفكرية والصحفية</p>
+                            <div class="skill-card-stats">
+                                <span><i class="fas fa-users"></i> 0 طالب</span>
+                                <span><i class="fas fa-chalkboard-teacher"></i> 0 مشرف</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card" onclick="window.location.href='skill.html'"
+                        style="background: linear-gradient(120deg, #d4fc79 0%, #96e6a1 100%);">
+                        <div class="skill-card-image" style="background: rgba(0,0,0,0.05); color: #555;">
+                            <i class="fas fa-theater-masks"></i>
+                        </div>
+                        <div class="skill-card-content">
+                            <h3 class="skill-card-title">المسرحية</h3>
+                            <p class="skill-card-description">كتابة النصوص المسرحية والحوارات</p>
+                            <div class="skill-card-stats">
+                                <span><i class="fas fa-users"></i> 0 طالب</span>
+                                <span><i class="fas fa-chalkboard-teacher"></i> 0 مشرف</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- English Skills Section -->
+            <div class="skills-section" id="englishSkills">
+                <div class="skills-grid">
+                    <div class="skill-card" onclick="window.location.href='english-poetry.html'">
+                        <div class="skill-card-image">
+                            <i class="fas fa-feather-alt"></i>
+                        </div>
+                        <div class="skill-card-content">
+                            <h3 class="skill-card-title">English Poetry</h3>
+                            <p class="skill-card-description">Learn the art of writing English poetry and verse</p>
+                            <div class="skill-card-stats">
+                                <span><i class="fas fa-users"></i> 0 Students</span>
+                                <span><i class="fas fa-chalkboard-teacher"></i> 0 Supervisors</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card" onclick="window.location.href='english-story.html'">
+                        <div class="skill-card-image"
+                            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="skill-card-content">
+                            <h3 class="skill-card-title">Short Stories & Novels</h3>
+                            <p class="skill-card-description">Develop your creative writing skills in English</p>
+                            <div class="skill-card-stats">
+                                <span><i class="fas fa-users"></i> 0 Students</span>
+                                <span><i class="fas fa-chalkboard-teacher"></i> 0 Supervisors</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card" onclick="window.location.href='english-essay.html'">
+                        <div class="skill-card-image"
+                            style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-pen-fancy"></i>
+                        </div>
+                        <div class="skill-card-content">
+                            <h3 class="skill-card-title">Essay Writing</h3>
+                            <p class="skill-card-description">Master the art of academic and creative essay writing</p>
+                            <div class="skill-card-stats">
+                                <span><i class="fas fa-users"></i> 0 Students</span>
+                                <span><i class="fas fa-chalkboard-teacher"></i> 0 Supervisors</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card" onclick="window.location.href='english-drama.html'">
+                        <div class="skill-card-image"
+                            style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <i class="fas fa-theater-masks"></i>
+                        </div>
+                        <div class="skill-card-content">
+                            <h3 class="skill-card-title">Drama & Playwriting</h3>
+                            <p class="skill-card-description">Write compelling dramatic scripts and dialogues</p>
+                            <div class="skill-card-stats">
+                                <span><i class="fas fa-users"></i> 0 Students</span>
+                                <span><i class="fas fa-chalkboard-teacher"></i> 0 Supervisors</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/app.js"></script>
+
+    <script>
+        initializeFirebase();
+
+        // Language switching function
+        function switchLanguage(lang) {
+            const arabicBtn = document.getElementById('arabicBtn');
+            const englishBtn = document.getElementById('englishBtn');
+            const arabicSkills = document.getElementById('arabicSkills');
+            const englishSkills = document.getElementById('englishSkills');
+
+            if (lang === 'arabic') {
+                arabicBtn.classList.add('active');
+                englishBtn.classList.remove('active');
+                arabicSkills.classList.add('active');
+                englishSkills.classList.remove('active');
+                localStorage.setItem('literatureLanguage', 'arabic');
+            } else {
+                englishBtn.classList.add('active');
+                arabicBtn.classList.remove('active');
+                englishSkills.classList.add('active');
+                arabicSkills.classList.remove('active');
+                localStorage.setItem('literatureLanguage', 'english');
+            }
+        }
+
+        // Load saved language preference
+        const savedLang = localStorage.getItem('literatureLanguage') || 'arabic';
+        if (savedLang === 'english') {
+            switchLanguage('english');
+        }
+
+        async function loadStats() {
+            try {
+                const skills = document.querySelectorAll('.skill-card');
+                for (let card of skills) {
+                    const skillName = card.querySelector('.skill-card-title').textContent;
+                    const studentsSnapshot = await firebase.firestore().collection('submissions').where('skillName', '==', skillName).get();
+                    const supervisorsSnapshot = await firebase.firestore().collection('supervisors').where('skillName', '==', skillName).get();
+                    const stats = card.querySelector('.skill-card-stats');
+                    const isEnglish = card.closest('#englishSkills');
+                    if (isEnglish) {
+                        stats.innerHTML = `<span><i class="fas fa-users"></i> ${studentsSnapshot.size} Students</span><span><i class="fas fa-chalkboard-teacher"></i> ${supervisorsSnapshot.size} Supervisors</span>`;
+                    } else {
+                        stats.innerHTML = `<span><i class="fas fa-users"></i> ${studentsSnapshot.size} طالب</span><span><i class="fas fa-chalkboard-teacher"></i> ${supervisorsSnapshot.size} مشرف</span>`;
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+        loadStats();
+    </script>
+    <script src="../js/sound-effects.js"></script>
+    <script src="../js/language.js"></script>
+    <script src="../js/sound-effects.js"></script>
+    <script src="../js/language.js"></script>
+    <script src="../js/security.js"></script>
+    <script src="../js/submission-system.js"></script>
+</body>
+
+</html>

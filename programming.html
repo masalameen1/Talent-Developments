@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البرمجة - منصة رعاية الموهوبين</title>
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .skill-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: var(--spacing-3xl) 0;
+            color: white;
+            text-align: center;
+        }
+
+        .skill-title {
+            font-size: var(--text-4xl);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .skill-subtitle {
+            font-size: var(--text-lg);
+            opacity: 0.95;
+        }
+
+        .tabs {
+            display: flex;
+            gap: var(--spacing-md);
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: var(--spacing-2xl);
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: var(--spacing-md) var(--spacing-xl);
+            background: none;
+            border: none;
+            font-size: var(--text-base);
+            font-weight: var(--font-medium);
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            color: var(--primary-color);
+        }
+
+        .tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .category-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-3xl);
+        }
+
+        .category-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-2xl);
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-color);
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--spacing-lg);
+            background: var(--primary-gradient);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-3xl);
+            color: white;
+        }
+
+        .category-title {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-bold);
+            text-align: center;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .category-description {
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .upload-section {
+            background: var(--bg-primary);
+            padding: var(--spacing-2xl);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .file-upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-3xl);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 60px;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .level-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .level-option {
+            position: relative;
+        }
+
+        .level-option input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .level-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-lg);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .level-option input:checked+.level-label {
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .excellence-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+        }
+
+        .excellence-card:hover {
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-5px);
+        }
+
+        .excellence-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: var(--primary-gradient);
+        }
+
+        .excellence-content {
+            padding: var(--spacing-xl);
+        }
+
+        .excellence-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .excellence-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-full);
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: var(--font-bold);
+            font-size: var(--text-lg);
+        }
+
+        .excellence-info h4 {
+            margin: 0 0 var(--spacing-xs) 0;
+            font-size: var(--text-lg);
+        }
+
+        .excellence-meta {
+            font-size: var(--text-sm);
+            color: var(--text-tertiary);
+        }
+
+        .excellence-title {
+            font-size: var(--text-xl);
+            font-weight: var(--font-bold);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .excellence-description {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-lg);
+            white-space: pre-line;
+        }
+
+        .excellence-actions {
+            display: flex;
+            gap: var(--spacing-lg);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .resources-grid {
+            display: grid;
+            gap: var(--spacing-lg);
+        }
+
+        .resource-item {
+            background: var(--bg-primary);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: start;
+        }
+
+        .resource-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-gradient);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: var(--text-xl);
+            flex-shrink: 0;
+        }
+
+        .developers-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .developer-card {
+            background: var(--bg-secondary);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-xl);
+            text-align: center;
+            transition: all var(--transition-base);
+            cursor: pointer;
+        }
+
+        .developer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            background: var(--bg-primary);
+        }
+
+        .developer-avatar {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--spacing-md);
+            border-radius: var(--radius-full);
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: var(--text-3xl);
+            font-weight: var(--font-bold);
+        }
+    </style>
+    <link rel="stylesheet" href="../css/buttons-3d.css">
+    <link rel="stylesheet" href="../css/submission.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <i class="fas fa-star"></i> منصة رعاية الموهوبين
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link">الرئيسية</a></li>
+            </ul>
+            <div id="authButtons">
+                <a href="login.html" class="btn btn-outline btn-sm">تسجيل الدخول</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <ul class="breadcrumb-list">
+                <li class="breadcrumb-item"><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li class="breadcrumb-item"><i class="fas fa-chevron-left"></i></li>
+                <li class="breadcrumb-item"><a href="field.html?id=programming">البرمجة</a></li>
+                <li class="breadcrumb-item"><i class="fas fa-chevron-left"></i></li>
+                <li class="breadcrumb-item active">تطوير الويب</li>
+            </ul>
+        </div>
+    </div>
+
+    <section class="field-header"
+        style="background: linear-gradient(135deg, #2b5876 0%, #4e4376 100%); padding: 80px 0; position: relative; overflow: hidden;">
+        <!-- Binary decoration -->
+        <div
+            style="position: absolute; left: 10%; top: 10%; color: rgba(255,255,255,0.05); font-family: monospace; font-size: 2rem;">
+            101010</div>
+        <div
+            style="position: absolute; right: 10%; bottom: 10%; color: rgba(255,255,255,0.05); font-family: monospace; font-size: 2rem;">
+            010101</div>
+
+        <div class="container" style="position: relative; z-index: 2;">
+            <div style="font-size: 5rem; margin-bottom: 20px; text-shadow: 0 5px 15px rgba(0,0,0,0.3);">
+                <i class="fas fa-laptop-code"></i>
+            </div>
+            <h1 class="field-title"
+                style="font-size: 3.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                البرمجة
+                <span
+                    style="display: block; font-size: 1.8rem; opacity: 0.9; font-weight: 300; margin-top: 5px;">Computer
+                    Programming</span>
+            </h1>
+            <p class="field-subtitle" style="font-size: 1.4rem; font-weight: 500;">اصنع المستقبل واكتب سطور الإبداع
+                بأكوادك</p>
+        </div>
+    </section>
+
+    <section style="padding: var(--spacing-3xl) 0;">
+        <div class="container">
+
+
+            <!-- Supervisor Registration/Info -->
+            <div class="supervisor-card" id="supervisorSection"
+                style="background: var(--bg-primary); padding: var(--spacing-xl); border-radius: var(--radius-xl); box-shadow: var(--shadow-md); margin-bottom: var(--spacing-2xl);">
+
+                <!-- No Supervisor Yet -->
+                <div id="noSupervisor" style="text-align: center; padding: var(--spacing-2xl);">
+                    <div
+                        style="width: 80px; height: 80px; margin: 0 auto var(--spacing-lg); background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; color: var(--text-tertiary); font-size: var(--text-3xl);">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3
+                        style="font-size: var(--text-xl); margin-bottom: var(--spacing-sm); color: var(--text-secondary);">
+                        لا يوجد مشرف على هذه المهارة حالياً</h3>
+                    <p style="color: var(--text-tertiary); margin-bottom: var(--spacing-lg);">إذا كنت معلماً، يمكنك
+                        التسجيل كمشرف على هذه المهارة</p>
+                    <button class="btn btn-primary" onclick="showSupervisorForm()">
+                        <i class="fas fa-user-check"></i>
+                        <span>سجل كمشرف</span>
+                    </button>
+                </div>
+
+                <!-- Supervisor Registration Form -->
+                <div id="supervisorForm" style="display: none;">
+                    <h3
+                        style="margin-bottom: var(--spacing-xl); display: flex; align-items: center; gap: var(--spacing-sm);">
+                        <i class="fas fa-user-tie" style="color: var(--primary-color);"></i>
+                        <span>التسجيل كمشرف على المهارة</span>
+                    </h3>
+
+                    <form id="registerSupervisorForm">
+                        <div class="form-group">
+                            <label class="form-label" for="supervisorName"><i class="fas fa-user"></i> الاسم
+                                الكامل</label>
+                            <input type="text" id="supervisorName" class="form-input" placeholder="أدخل اسمك الكامل"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="supervisorTitle"><i class="fas fa-graduation-cap"></i> اللقب
+                                العلمي</label>
+                            <select id="supervisorTitle" class="form-input" required>
+                                <option value="">اختر اللقب</option>
+                                <option value="أ">أستاذ</option>
+                                <option value="د">دكتور</option>
+                                <option value="م">مهندس</option>
+                                <option value="كابتن">كابتن</option>
+                                <option value="أ.د">أستاذ دكتور</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="supervisorSpecialty"><i class="fas fa-award"></i>
+                                التخصص</label>
+                            <input type="text" id="supervisorSpecialty" class="form-input"
+                                placeholder="مثال: مهندس برمجيات" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="supervisorEmail"><i class="fas fa-envelope"></i> البريد
+                                الإلكتروني</label>
+                            <input type="email" id="supervisorEmail" class="form-input" placeholder="example@email.com"
+                                required>
+                        </div>
+
+                        <div style="display: flex; gap: var(--spacing-md);">
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">
+                                <i class="fas fa-check"></i>
+                                <span>تأكيد التسجيل</span>
+                            </button>
+                            <button type="button" class="btn btn-outline" onclick="cancelSupervisorForm()">
+                                <i class="fas fa-times"></i>
+                                <span>إلغاء</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Supervisor Info (After Registration) -->
+                <div id="supervisorInfo" style="display: none;">
+                    <div style="display: flex; align-items: center; gap: var(--spacing-lg);">
+                        <div class="supervisor-avatar" id="supervisorAvatar"
+                            style="width: 80px; height: 80px; border-radius: var(--radius-full); background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: var(--text-3xl); font-weight: var(--font-bold); flex-shrink: 0;">
+                        </div>
+                        <div style="flex: 1;">
+                            <div
+                                style="display: flex; align-items: center; gap: var(--spacing-sm); margin-bottom: var(--spacing-xs);">
+                                <i class="fas fa-chalkboard-teacher" style="color: var(--primary-color);"></i>
+                                <span style="font-size: var(--text-sm); color: var(--text-secondary);">المشرف على
+                                    المهارة</span>
+                            </div>
+                            <h3 id="supervisorFullName"
+                                style="font-size: var(--text-xl); font-weight: var(--font-bold); margin-bottom: var(--spacing-xs);">
+                            </h3>
+                            <p id="supervisorSpecialtyText"
+                                style="color: var(--text-secondary); font-size: var(--text-sm); margin-bottom: var(--spacing-sm);">
+                                <i class="fas fa-award"></i>
+                            </p>
+                            <div style="display: flex; gap: var(--spacing-lg); font-size: var(--text-sm);">
+                                <a id="supervisorEmailLink" href=""
+                                    style="color: var(--primary-color); text-decoration: none;">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <span id="studentCount" style="color: var(--text-tertiary);">
+                                    <i class="fas fa-users"></i> 0 طالب
+                                </span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline btn-sm" onclick="alert('سيتم إضافة نظام المراسلة قريباً')">
+                            <i class="fas fa-comment"></i>
+                            <span>تواصل</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h2 class="section-title">اختر مجال البرمجة</h2>
+                <p class="section-subtitle">ابدأ رحلتك في عالم البرمجة</p>
+            </div>
+
+            <div class="category-cards">
+                <!-- Web Development -->
+                <div class="category-card" onclick="showCategory('web')"
+                    style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <div class="category-icon" style="background: rgba(255,255,255,0.2);"><i class="fas fa-globe"
+                            style="color: white;"></i></div>
+                    <h3 class="category-title" style="color: white;">تطوير الويب</h3>
+                    <p class="category-description" style="color: rgba(255,255,255,0.9);">HTML, CSS, JavaScript, React
+                    </p>
+                </div>
+
+                <!-- App Development -->
+                <div class="category-card" onclick="showCategory('mobile')"
+                    style="background: linear-gradient(135deg, #2AFADF 0%, #4C83FF 100%); color: white;">
+                    <div class="category-icon" style="background: rgba(255,255,255,0.2);"><i class="fas fa-mobile-alt"
+                            style="color: white;"></i></div>
+                    <h3 class="category-title" style="color: white;">تطوير التطبيقات</h3>
+                    <p class="category-description" style="color: rgba(255,255,255,0.9);">Flutter, React Native, Swift
+                    </p>
+                </div>
+
+                <!-- Backend -->
+                <div class="category-card" onclick="showCategory('backend')"
+                    style="background: linear-gradient(135deg, #FF3CAC 0%, #784BA0 50%, #2B86C5 100%); color: white;">
+                    <div class="category-icon" style="background: rgba(255,255,255,0.2);"><i class="fas fa-server"
+                            style="color: white;"></i></div>
+                    <h3 class="category-title" style="color: white;">Backend</h3>
+                    <p class="category-description" style="color: rgba(255,255,255,0.9);">Node.js, Python, Java</p>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('participate')"><i class="fas fa-code"></i>
+                    المشاركة</button>
+                <button class="tab" onclick="switchTab('excellence')"><i class="fas fa-trophy"></i> التميز</button>
+                <button class="tab" onclick="switchTab('resources')"><i class="fas fa-book"></i> الموارد</button>
+                <button class="tab" onclick="switchTab('developers')"><i class="fas fa-users"></i> المطورون</button>
+                <button class="tab" onclick="switchTab('projects')"><i class="fas fa-project-diagram"></i>
+                    المشاريع</button>
+            </div>
+
+            <div id="participate" class="tab-content active">
+                <div id="universalSubmissionContainer"></div>
+                <script>
+                    document.addEventListener('DOMContentLoaded', () => {
+                        new SubmissionSystem('universalSubmissionContainer');
+                    });
+                </script>
+            </div>
+            placeholder="اشرح فكرة المشروع، المميزات، التقنيات المستخدمة..." required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="githubLink">رابط GitHub (اختياري)</label>
+            <input type="url" id="githubLink" class="form-input" placeholder="https://github.com/username/project">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="liveDemo">رابط العرض التجريبي (اختياري)</label>
+            <input type="url" id="liveDemo" class="form-input" placeholder="https://example.com">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <i class="fas fa-paper-plane"></i> إرسال المشاركة
+        </button>
+        </form>
+        </div>
+        </div>
+
+        <div id="excellence" class="tab-content">
+            <div class="section-header" style="margin-bottom: var(--spacing-xl);">
+                <h3 class="section-title" style="font-size: var(--text-2xl);">المشاريع المميزة</h3>
+                <p class="section-subtitle">أفضل المشاريع من مطورينا الموهوبين</p>
+            </div>
+            <div class="grid grid-cols-1" style="gap: var(--spacing-xl);" id="excellenceList"></div>
+        </div>
+
+        <div id="resources" class="tab-content">
+            <div class="resources-grid" id="resourcesList"></div>
+        </div>
+
+        <div id="developers" class="tab-content">
+            <div class="developers-list" id="developersList"></div>
+        </div>
+
+        <div id="projects" class="tab-content">
+            <div class="resources-grid" id="projectsList"></div>
+        </div>
+
+        </div>
+    </section>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/upload.js"></script>
+
+    <script>
+        initializeFirebase();
+        let selectedFile = null;
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showCategory(type) {
+            document.getElementById(`type-${type}`).checked = true;
+            switchTab('participate');
+            document.querySelector('.tab[onclick*="participate"]').classList.add('active');
+        }
+
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('videoFile');
+        const filePreview = document.getElementById('filePreview');
+        const fileName = document.getElementById('fileName');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+        uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) handleFile(e.target.files[0]);
+        });
+
+        function handleFile(file) {
+            if (!file.type.startsWith('video/')) { alert('يرجى اختيار ملف فيديو'); return; }
+            if (file.size > 50 * 1024 * 1024) { alert('حجم الملف كبير جداً. الحد الأقصى 50 ميجابايت'); return; }
+            selectedFile = file;
+            fileName.textContent = `تم اختيار: ${file.name} (${formatFileSize(file.size)})`;
+            filePreview.style.display = 'block';
+        }
+
+        document.getElementById('participationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!selectedFile) { alert('يرجى اختيار ملف فيديو'); return; }
+
+            const projectType = document.querySelector('input[name="projectType"]:checked').value;
+            const skillLevel = document.querySelector('input[name="skillLevel"]:checked').value;
+            const projectTitle = document.getElementById('projectTitle').value;
+            const projectDescription = document.getElementById('projectDescription').value;
+            const githubLink = document.getElementById('githubLink').value;
+            const liveDemo = document.getElementById('liveDemo').value;
+
+            try {
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الرفع...';
+                submitBtn.disabled = true;
+
+                const uploadResult = await uploadVideo(selectedFile, 'programming_submissions');
+
+                await api.addSubmission({
+                    projectType, skillLevel, projectTitle, projectDescription, githubLink, liveDemo,
+                    videoUrl: uploadResult.url, videoName: uploadResult.name,
+                    fieldId: 'programming', skillId: 'coding', submittedAt: new Date()
+                });
+
+                alert('تم إرسال مشاركتك بنجاح! ✅');
+                e.target.reset();
+                selectedFile = null;
+                filePreview.style.display = 'none';
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            } catch (error) {
+                alert('حدث خطأ: ' + error.message);
+            }
+        });
+
+        const excellenceWorks = [
+            { studentName: 'أحمد علي', avatar: 'أ', title: 'متجر إلكتروني متكامل', description: 'تطبيق ويب لمتجر إلكتروني مع سلة تسوق ونظام دفع', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800', type: 'ويب', level: 'متقدم', likes: 189, loves: 112, comments: 34, date: 'منذ يوم' },
+            { studentName: 'فاطمة محمد', avatar: 'ف', title: 'تطبيق إدارة المهام', description: 'تطبيق موبايل لإدارة المهام اليومية مع تذكيرات', image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800', type: 'تطبيق', level: 'متوسط', likes: 145, loves: 87, comments: 28, date: 'منذ 3 أيام' },
+            { studentName: 'خالد سعيد', avatar: 'خ', title: 'API للطقس', description: 'واجهة برمجية لبيانات الطقس مع توثيق كامل', image: 'https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=800', type: 'Backend', level: 'متقدم', likes: 167, loves: 94, comments: 31, date: 'منذ 5 أيام' }
+        ];
+
+        function loadExcellence() {
+            const list = document.getElementById('excellenceList');
+            list.innerHTML = '';
+            excellenceWorks.forEach(work => {
+                const card = document.createElement('div');
+                card.className = 'excellence-card';
+                card.innerHTML = `
+          <img src="${work.image}" alt="${work.title}" class="excellence-image">
+          <div class="excellence-content">
+            <div class="excellence-header">
+              <div class="excellence-avatar">${work.avatar}</div>
+              <div class="excellence-info">
+                <h4>${work.studentName}</h4>
+                <div class="excellence-meta">
+                  <span class="badge badge-primary">${work.type}</span>
+                  <span class="badge badge-success">${work.level}</span>
+                  <span style="margin-right: var(--spacing-sm);">${work.date}</span>
+                </div>
+              </div>
+            </div>
+            <h3 class="excellence-title">${work.title}</h3>
+            <div class="excellence-description">${work.description}</div>
+            <div class="excellence-actions">
+              <button class="interaction-btn"><i class="fas fa-heart"></i><span>${work.likes}</span></button>
+              <button class="interaction-btn"><i class="fas fa-heart" style="color: var(--secondary-color);"></i><span>${work.loves}</span></button>
+              <button class="interaction-btn"><i class="fas fa-comment"></i><span>${work.comments}</span></button>
+              <button class="btn btn-sm btn-outline" style="margin-right: auto;"><i class="fas fa-play"></i> مشاهدة الفيديو</button>
+            </div>
+          </div>
+        `;
+                list.appendChild(card);
+            });
+        }
+
+        const resources = [
+            { icon: 'fa-book', title: 'أساسيات البرمجة', description: 'تعلم المفاهيم الأساسية للبرمجة' },
+            { icon: 'fa-code', title: 'HTML & CSS', description: 'بناء صفحات الويب الأساسية' },
+            { icon: 'fa-js', title: 'JavaScript', description: 'لغة البرمجة الأكثر شعبية' },
+            { icon: 'fa-react', title: 'React', description: 'مكتبة لبناء واجهات المستخدم' },
+            { icon: 'fa-database', title: 'قواعد البيانات', description: 'تعلم SQL و NoSQL' },
+            { icon: 'fa-git', title: 'Git & GitHub', description: 'إدارة الإصدارات والتعاون' }
+        ];
+
+        function loadResources() {
+            const list = document.getElementById('resourcesList');
+            list.innerHTML = '';
+            resources.forEach(r => {
+                const item = document.createElement('div');
+                item.className = 'resource-item';
+                item.innerHTML = `<div class="resource-icon"><i class="fab ${r.icon}"></i></div><div class="resource-content"><h4>${r.title}</h4><p>${r.description}</p></div>`;
+                list.appendChild(item);
+            });
+        }
+
+        const developers = [
+            { name: 'Linus Torvalds', specialty: 'Linux Kernel', initial: 'L' },
+            { name: 'Guido van Rossum', specialty: 'Python', initial: 'G' },
+            { name: 'Brendan Eich', specialty: 'JavaScript', initial: 'B' },
+            { name: 'Jordan Walke', specialty: 'React', initial: 'J' },
+            { name: 'Ryan Dahl', specialty: 'Node.js', initial: 'R' },
+            { name: 'Taylor Otwell', specialty: 'Laravel', initial: 'T' }
+        ];
+
+        function loadDevelopers() {
+            const list = document.getElementById('developersList');
+            list.innerHTML = '';
+            developers.forEach(dev => {
+                const card = document.createElement('div');
+                card.className = 'developer-card';
+                card.innerHTML = `<div class="developer-avatar">${dev.initial}</div><div style="font-weight: var(--font-semibold); margin-bottom: var(--spacing-xs); font-size: var(--text-lg);">${dev.name}</div><div style="font-size: var(--text-sm); color: var(--text-tertiary);">${dev.specialty}</div>`;
+                list.appendChild(card);
+            });
+        }
+
+        const projects = [
+            { icon: 'fa-shopping-cart', title: 'متجر إلكتروني', description: 'بناء متجر إلكتروني متكامل' },
+            { icon: 'fa-blog', title: 'مدونة شخصية', description: 'إنشاء مدونة مع نظام إدارة محتوى' },
+            { icon: 'fa-tasks', title: 'تطبيق To-Do', description: 'تطبيق لإدارة المهام اليومية' },
+            { icon: 'fa-comments', title: 'تطبيق دردشة', description: 'تطبيق دردشة فورية' },
+            { icon: 'fa-chart-line', title: 'لوحة تحكم', description: 'لوحة تحكم بالإحصائيات' },
+            { icon: 'fa-gamepad', title: 'لعبة بسيطة', description: 'تطوير لعبة باستخدام JavaScript' }
+        ];
+
+        function loadProjects() {
+            const list = document.getElementById('projectsList');
+            list.innerHTML = '';
+            projects.forEach(p => {
+                const item = document.createElement('div');
+                item.className = 'resource-item';
+                item.innerHTML = `<div class="resource-icon"><i class="fas ${p.icon}"></i></div><div class="resource-content"><h4>${p.title}</h4><p>${p.description}</p></div>`;
+                list.appendChild(item);
+            });
+        }
+
+        loadExcellence();
+        loadResources();
+        loadDevelopers();
+        loadProjects();
+
+        // Supervisor Registration Functions
+        function showSupervisorForm() {
+            document.getElementById('noSupervisor').style.display = 'none';
+            document.getElementById('supervisorForm').style.display = 'block';
+        }
+
+        function cancelSupervisorForm() {
+            document.getElementById('supervisorForm').style.display = 'none';
+            document.getElementById('noSupervisor').style.display = 'block';
+        }
+
+        document.getElementById('registerSupervisorForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const title = document.getElementById('supervisorTitle').value;
+            const name = document.getElementById('supervisorName').value;
+            const specialty = document.getElementById('supervisorSpecialty').value;
+            const email = document.getElementById('supervisorEmail').value;
+
+            const supervisorData = {
+                title,
+                name,
+                fullName: `${title}. ${name}`,
+                specialty,
+                email,
+                skillId: 'programming',
+                registeredAt: new Date().toISOString(),
+                studentCount: 0
+            };
+
+            try {
+                await firebase.firestore().collection('supervisors').add(supervisorData);
+                displaySupervisorInfo(supervisorData);
+                alert('تم تسجيلك كمشرف بنجاح! ✅');
+            } catch (error) {
+                console.error('Error registering supervisor:', error);
+                alert('حدث خطأ أثناء التسجيل: ' + error.message);
+            }
+        });
+
+        function displaySupervisorInfo(data) {
+            document.getElementById('supervisorForm').style.display = 'none';
+            document.getElementById('noSupervisor').style.display = 'none';
+            const supervisorInfo = document.getElementById('supervisorInfo');
+            supervisorInfo.style.display = 'block';
+
+            const initial = data.title || data.name.charAt(0);
+            document.getElementById('supervisorAvatar').textContent = initial;
+            document.getElementById('supervisorFullName').textContent = data.fullName;
+            document.getElementById('supervisorSpecialtyText').innerHTML = `<i class="fas fa-award"></i> ${data.specialty}`;
+            document.getElementById('supervisorEmailLink').href = `mailto:${data.email}`;
+            document.getElementById('supervisorEmailLink').innerHTML = `<i class="fas fa-envelope"></i> ${data.email}`;
+            document.getElementById('studentCount').innerHTML = `<i class="fas fa-users"></i> ${data.studentCount || 0} طالب`;
+        }
+
+        async function checkSupervisor() {
+            try {
+                const snapshot = await firebase.firestore()
+                    .collection('supervisors')
+                    .where('skillId', '==', 'programming')
+                    .limit(1)
+                    .get();
+
+                if (!snapshot.empty) {
+                    const supervisorData = snapshot.docs[0].data();
+                    displaySupervisorInfo(supervisorData);
+                }
+            } catch (error) {
+                console.error('Error checking supervisor:', error);
+            }
+        }
+
+        checkSupervisor();
+    </script>
+    <script src="../js/sound-effects.js"></script>
+    <script src="../js/language.js"></script>
+    <script src="../js/sound-effects.js"></script>
+    <script src="../js/language.js"></script>
+    <script src="../js/security.js"></script>
+    <script src="../js/submission-system.js"></script>
+</body>
+
+</html>

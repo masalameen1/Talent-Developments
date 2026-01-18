@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الهندسة - منصة رعاية الموهوبين</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .skill-header {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            padding: var(--spacing-3xl) 0;
+            color: white;
+            text-align: center;
+        }
+
+        .skill-title {
+            font-size: var(--text-4xl);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .tabs {
+            display: flex;
+            gap: var(--spacing-md);
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: var(--spacing-2xl);
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: var(--spacing-md) var(--spacing-xl);
+            background: none;
+            border: none;
+            font-size: var(--text-base);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            color: #fa709a;
+            border-bottom-color: #fa709a;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .category-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-3xl);
+        }
+
+        .category-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-2xl);
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+            border-color: #fa709a;
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--spacing-lg);
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-3xl);
+            color: white;
+        }
+    </style>
+    <link rel="stylesheet" href="../css/buttons-3d.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container navbar-container"><a href="index.html" class="navbar-brand"><i class="fas fa-star"></i>
+                منصة رعاية الموهوبين</a></div>
+    </nav>
+    <div class="breadcrumb">
+        <div class="container">
+            <ul class="breadcrumb-list">
+                <li class="breadcrumb-item"><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li class="breadcrumb-item"><i class="fas fa-chevron-left"></i></li>
+                <li class="breadcrumb-item active">الهندسة</li>
+            </ul>
+        </div>
+    </div>
+
+    <section class="field-header"
+        style="background: linear-gradient(135deg, #141E30 0%, #243B55 100%); padding: 80px 0; position: relative; overflow: hidden;">
+        <!-- Technical decoration -->
+        <div
+            style="position: absolute; top: 0; right: 0; opacity: 0.1; font-size: 15rem; transform: translate(30%, -30%);">
+            <i class="fas fa-cogs"></i></div>
+
+        <div class="container" style="position: relative; z-index: 2;">
+            <div style="font-size: 5rem; margin-bottom: 20px; text-shadow: 0 5px 15px rgba(0,0,0,0.3);">
+                <i class="fas fa-cogs"></i>
+            </div>
+            <h1 class="field-title"
+                style="font-size: 3.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                الهندسة
+                <span
+                    style="display: block; font-size: 1.8rem; opacity: 0.9; font-weight: 300; margin-top: 5px;">Engineering</span>
+            </h1>
+            <p class="field-subtitle" style="font-size: 1.4rem; font-weight: 500;">صمم وابتكر الحلول الهندسية لبناء
+                المستقبل</p>
+        </div>
+    </section>
+
+    <section style="padding: var(--spacing-3xl) 0;">
+        <div class="container">
+
+            <div id="supervisorSection"
+                style="background:var(--bg-primary);padding:var(--spacing-xl);border-radius:var(--radius-xl);margin-bottom:var(--spacing-2xl)">
+                <div id="noSupervisor" style="text-align:center;padding:var(--spacing-2xl)">
+                    <div
+                        style="width:80px;height:80px;margin:0 auto var(--spacing-lg);background:linear-gradient(135deg,#e5e7eb 0%,#d1d5db 100%);border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;font-size:var(--text-3xl)">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>لا يوجد مشرف</h3>
+                    <button class="btn btn-primary" onclick="showSupervisorForm()">سجل كمشرف</button>
+                </div>
+                <div id="supervisorForm" style="display:none">
+                    <h3>التسجيل كمشرف</h3>
+                    <form id="registerSupervisorForm">
+                        <div class="form-group"><input type="text" id="supervisorName" class="form-input"
+                                placeholder="الاسم" required></div>
+                        <div class="form-group"><select id="supervisorTitle" class="form-input" required>
+                                <option value="">اللقب</option>
+                                <option value="م">مهندس</option>
+                                <option value="د">دكتور</option>
+                            </select></div>
+                        <div class="form-group"><input type="text" id="supervisorSpecialty" class="form-input"
+                                placeholder="التخصص (مثال: هندسة كهربائية)" required></div>
+                        <div class="form-group"><input type="email" id="supervisorEmail" class="form-input"
+                                placeholder="البريد" required></div>
+                        <button type="submit" class="btn btn-primary">تأكيد</button>
+                        <button type="button" class="btn btn-outline" onclick="cancelSupervisorForm()">إلغاء</button>
+                    </form>
+                </div>
+                <!-- Info Section Omitted for Brevity (Same as others) -->
+                <div id="supervisorInfo" style="display:none">
+                    <div style="display:flex;gap:var(--spacing-lg)">
+                        <div id="supervisorAvatar"
+                            style="width:80px;height:80px;border-radius:var(--radius-full);background:linear-gradient(135deg,#fa709a 0%,#fee140 100%);display:flex;align-items:center;justify-content:center;color:white;font-size:var(--text-3xl);font-weight:bold">
+                        </div>
+                        <div style="flex:1">
+                            <h3 id="supervisorFullName"></h3>
+                            <p id="supervisorSpecialtyText"></p>
+                            <a id="supervisorEmailLink" href=""></a>
+                            <span id="studentCount"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h2 class="section-title">مجالات الهندسة</h2>
+                <p>اختر المجال الهندسي</p>
+            </div>
+
+            <div class="category-cards">
+                <div class="category-card" onclick="showCategory('mechanical')"
+                    style="background: linear-gradient(135deg, #FF6B6B 0%, #556270 100%); color: white;">
+                    <div class="category-icon" style="background: rgba(255,255,255,0.2);"><i class="fas fa-wrench"
+                            style="color: white;"></i></div>
+                    <h3 style="color: white;">ميكانيكا</h3>
+                    <p style="color: rgba(255,255,255,0.9);">تصميم الآلات والأنظمة الحركية</p>
+                </div>
+                <div class="category-card" onclick="showCategory('electrical')"
+                    style="background: linear-gradient(135deg, #FDB931 0%, #FFD700 100%); color: #333;">
+                    <div class="category-icon" style="background: rgba(0,0,0,0.1);"><i class="fas fa-bolt"
+                            style="color: #333;"></i></div>
+                    <h3 style="color: #333;">كهرباء وإلكترونيات</h3>
+                    <p style="color: rgba(0,0,0,0.7);">الدوائر الكهربائية والأنظمة الذكية</p>
+                </div>
+                <div class="category-card" onclick="showCategory('civil')"
+                    style="background: linear-gradient(135deg, #4CA1AF 0%, #C4E0E5 100%); color: #333;">
+                    <div class="category-icon" style="background: rgba(255,255,255,0.3);"><i class="fas fa-building"
+                            style="color: #333;"></i></div>
+                    <h3 style="color: #333;">مدنية ومعمارية</h3>
+                    <p style="color: rgba(0,0,0,0.7);">تصميم المباني والجسور</p>
+                </div>
+                <div class="category-card" onclick="showCategory('robotics')"
+                    style="background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%); color: white;">
+                    <div class="category-icon" style="background: rgba(255,255,255,0.2);"><i class="fas fa-robot"
+                            style="color: white;"></i></div>
+                    <h3 style="color: white;">روبوتات</h3>
+                    <p style="color: rgba(255,255,255,0.9);">برمجة وبناء الروبوتات</p>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('participate')"><i class="fas fa-hammer"></i>
+                    المشاركة</button>
+                <button class="tab" onclick="switchTab('excellence')"><i class="fas fa-trophy"></i> المتميزون</button>
+                <button class="tab" onclick="switchTab('resources')"><i class="fas fa-book"></i> الموارد</button>
+            </div>
+
+            <div id="participate" class="tab-content active">
+                <div style="background:var(--bg-primary);padding:var(--spacing-2xl);border-radius:var(--radius-xl)">
+                    <h3><i class="fas fa-upload"></i> شارك بمشروعك الهندسي</h3>
+                    <form id="participationForm">
+                        <div class="form-group">
+                            <label class="form-label">المجال</label>
+                            <div style="display:flex;gap:10px;flex-wrap:wrap">
+                                <label><input type="radio" name="projectType" value="mechanical" checked>
+                                    ميكانيكا</label>
+                                <label><input type="radio" name="projectType" value="electrical"> كهرباء</label>
+                                <label><input type="radio" name="projectType" value="civil"> مدنية</label>
+                                <label><input type="radio" name="projectType" value="robotics"> روبوتات</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">رفع ملف المشروع (فيديو أو PDF)</label>
+                            <div style="border:2px dashed #ddd;padding:20px;text-align:center"
+                                onclick="alert('Demo Upload')">اضغط للرفع</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%">إرسال المشاركة</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="excellence" class="tab-content">
+                <p style="text-align:center">سيتم عرض المشاريع الهندسية المتميزة هنا</p>
+            </div>
+
+            <div id="resources" class="tab-content">
+                <div style="display:grid;gap:15px">
+                    <div style="background:#fff;padding:15px;border-radius:10px">
+                        <h4><i class="fas fa-book"></i> أساسيات الهندسة</h4>
+                    </div>
+                    <div style="background:#fff;padding:15px;border-radius:10px">
+                        <h4><i class="fas fa-laptop"></i> برامج التصميم (CAD)</h4>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        initializeFirebase();
+        function switchTab(name) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(name).classList.add('active');
+            event.target.classList.add('active')
+        }
+        function showCategory(cat) {
+            document.querySelector(`input[value="${cat}"]`).checked = true;
+            switchTab('participate');
+            document.querySelector('.tab[onclick*="participate"]').classList.add('active');
+        }
+        function showSupervisorForm() { document.getElementById('noSupervisor').style.display = 'none'; document.getElementById('supervisorForm').style.display = 'block' }
+        function cancelSupervisorForm() { document.getElementById('supervisorForm').style.display = 'none'; document.getElementById('noSupervisor').style.display = 'block' }
+
+        // Simplified Logic for Demo
+        document.getElementById('registerSupervisorForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            alert('تم تسجيل البيانات. سيتم تفعيل حسابك كمشرف قريباً.');
+            document.getElementById('supervisorForm').style.display = 'none';
+            document.getElementById('noSupervisor').style.display = 'none';
+            document.getElementById('supervisorInfo').style.display = 'block';
+        });
+    </script>
+    <script src="../js/sound-effects.js"></script>
+    <script src="../js/language.js"></script>
+    <script src="../js/sound-effects.js"></script>
+    <script src="../js/language.js"></script>
+    <script src="../js/security.js"></script>
+    <script src="../js/submission-system.js"></script>
+</body>
+
+</html>

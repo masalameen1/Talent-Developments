@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب مشرف - منصة رعاية الموهوبين</title>
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .create-container {
+            max-width: 600px;
+            margin: 100px auto;
+            padding: var(--spacing-3xl);
+            background: var(--bg-primary);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .success-message {
+            background: var(--success-color);
+            color: white;
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            margin-top: var(--spacing-lg);
+            display: none;
+        }
+
+        .error-message {
+            background: var(--error-color);
+            color: white;
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            margin-top: var(--spacing-lg);
+            display: none;
+        }
+
+        .credentials-box {
+            background: var(--bg-secondary);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            margin-top: var(--spacing-lg);
+            border: 2px solid var(--primary-color);
+        }
+
+        .credential-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-sm);
+            background: var(--bg-primary);
+            border-radius: var(--radius-md);
+        }
+
+        .copy-btn {
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: var(--text-sm);
+        }
+
+        .copy-btn:hover {
+            opacity: 0.8;
+        }
+    </style>
+    <link rel="stylesheet" href="../css/buttons-3d.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <i class="fas fa-star"></i> منصة رعاية الموهوبين
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link">الرئيسية</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="create-container">
+        <div style="text-align: center; margin-bottom: var(--spacing-2xl);">
+            <div
+                style="width: 80px; height: 80px; margin: 0 auto var(--spacing-lg); background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; color: white; font-size: var(--text-3xl);">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            <h1 style="font-size: var(--text-3xl); margin-bottom: var(--spacing-sm);">إنشاء حساب مشرف</h1>
+            <p style="color: var(--text-secondary);">إنشاء حساب مشرف افتراضي للاختبار</p>
+        </div>
+
+        <div class="credentials-box">
+            <h3 style="margin-bottom: var(--spacing-md); color: var(--primary-color);">
+                <i class="fas fa-key"></i> بيانات الدخول الافتراضية
+            </h3>
+
+            <div class="credential-item">
+                <div>
+                    <strong>البريد الإلكتروني:</strong><br>
+                    <code id="emailText">supervisor@talent.com</code>
+                </div>
+                <button class="copy-btn" onclick="copyText('supervisor@talent.com', 'email')">
+                    <i class="fas fa-copy"></i> نسخ
+                </button>
+            </div>
+
+            <div class="credential-item">
+                <div>
+                    <strong>كلمة المرور:</strong><br>
+                    <code id="passwordText">Supervisor@123</code>
+                </div>
+                <button class="copy-btn" onclick="copyText('Supervisor@123', 'password')">
+                    <i class="fas fa-copy"></i> نسخ
+                </button>
+            </div>
+
+            <div class="credential-item">
+                <div>
+                    <strong>الاسم:</strong><br>
+                    <code>د. أحمد المشرف</code>
+                </div>
+            </div>
+
+            <div class="credential-item">
+                <div>
+                    <strong>نوع الحساب:</strong><br>
+                    <code>معلم/مشرف</code>
+                </div>
+            </div>
+        </div>
+
+        <button id="createBtn" class="btn btn-primary" style="width: 100%; margin-top: var(--spacing-xl);"
+            onclick="createSupervisor()">
+            <i class="fas fa-user-plus"></i>
+            <span>إنشاء الحساب الآن</span>
+        </button>
+
+        <div id="successMessage" class="success-message">
+            <i class="fas fa-check-circle"></i>
+            <strong>تم إنشاء الحساب بنجاح!</strong>
+            <p style="margin-top: var(--spacing-sm);">يمكنك الآن تسجيل الدخول باستخدام البيانات أعلاه</p>
+            <a href="login.html?role=admin" class="btn btn-outline"
+                style="margin-top: var(--spacing-md); background: white; color: var(--success-color);">
+                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+            </a>
+        </div>
+
+        <div id="errorMessage" class="error-message"></div>
+
+        <div
+            style="margin-top: var(--spacing-2xl); padding: var(--spacing-lg); background: var(--bg-secondary); border-radius: var(--radius-lg); border-right: 4px solid var(--warning-color);">
+            <h4 style="color: var(--warning-color); margin-bottom: var(--spacing-sm);">
+                <i class="fas fa-exclamation-triangle"></i> ملاحظة مهمة
+            </h4>
+            <p style="font-size: var(--text-sm); color: var(--text-secondary); margin: 0;">
+                هذا الحساب للاختبار فقط. في الإنتاج، يجب على كل مشرف إنشاء حسابه الخاص من صفحة التسجيل.
+            </p>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="../js/config.js"></script>
+
+    <script>
+        initializeFirebase();
+
+        function copyText(text, type) {
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = event.target.closest('button');
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> تم النسخ';
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                }, 2000);
+            });
+        }
+
+        async function createSupervisor() {
+            const btn = document.getElementById('createBtn');
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+
+            // Reset messages
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+
+            // Disable button
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الإنشاء...';
+
+            try {
+                // Create user in Firebase Auth
+                const userCredential = await firebase.auth().createUserWithEmailAndPassword(
+                    'supervisor@talent.com',
+                    'Supervisor@123'
+                );
+
+                const user = userCredential.user;
+
+                // Update profile
+                await user.updateProfile({
+                    displayName: 'د. أحمد المشرف'
+                });
+
+                // Create user document in Firestore
+                await firebase.firestore().collection('users').doc(user.uid).set({
+                    name: 'د. أحمد المشرف',
+                    email: 'supervisor@talent.com',
+                    role: 'teacher',
+                    title: 'د',
+                    specialty: 'مشرف عام',
+                    createdAt: new Date().toISOString(),
+                    isDefaultSupervisor: true
+                });
+
+                // Sign out after creation
+                await firebase.auth().signOut();
+
+                // Show success message
+                successMsg.style.display = 'block';
+                btn.style.display = 'none';
+
+                console.log('✅ تم إنشاء حساب المشرف بنجاح');
+
+            } catch (error) {
+                console.error('خطأ في إنشاء الحساب:', error);
+
+                let errorText = 'حدث خطأ أثناء إنشاء الحساب';
+
+                if (error.code === 'auth/email-already-in-use') {
+                    errorText = '✅ الحساب موجود بالفعل! يمكنك تسجيل الدخول مباشرة.';
+                    successMsg.style.display = 'block';
+                    btn.style.display = 'none';
+                } else if (error.code === 'auth/weak-password') {
+                    errorText = 'كلمة المرور ضعيفة جداً';
+                } else if (error.code === 'auth/invalid-email') {
+                    errorText = 'البريد الإلكتروني غير صالح';
+                } else {
+                    errorText = `خطأ: ${error.message}`;
+                }
+
+                errorMsg.textContent = errorText;
+                errorMsg.style.display = 'block';
+
+                // Re-enable button
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-user-plus"></i> إنشاء الحساب الآن';
+            }
+        }
+    </script>
+<script src="../js/sound-effects.js"></script><script src="../js/language.js"></script><script src="../js/sound-effects.js"></script><script src="../js/language.js"></script><script src="../js/security.js"></script><script src="../js/submission-system.js"></script></body>
+
+</html>
